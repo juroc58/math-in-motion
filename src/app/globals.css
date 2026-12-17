@@ -19,8 +19,82 @@
   }
 }
 
+html,
+body {
+  overscroll-behavior: none;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- PWA / mobile viewport helpers --- */
+
+/* Ensure full-screen vertical cards fill the viewport even where dvh
+   isn't supported; min-h-[100dvh] is preferred, min-h-full is fallback. */
+.min-h-\[100dvh\],
+.min-h-dvh {
+  min-height: 100vh;
+}
+
+/* Hide scrollbars on the snap scroller while keeping scrollable. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* touch-action: none utility (used on interactive sliders/SVG so dragging
+   doesn't bubble up to the vertical snap scroller). */
+.touch-none {
+  touch-action: none;
+}
+
+/* --- Range slider: fill track up to the current value --- */
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--range-color, #2dd4bf) var(--pct, 0%),
+    #cbd5e1 var(--pct, 0%)
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to right,
+      var(--range-color, #14b8a6) var(--pct, 0%),
+      #475569 var(--pct, 0%)
+    );
+  }
+}
+
+input[type="range"]::-moz-range-track {
+  background: linear-gradient(
+    to right,
+    var(--range-color, #2dd4bf) var(--pct, 0%),
+    #cbd5e1 var(--pct, 0%)
+  );
+}
+
+/* KaTeX: keep block math from overflowing narrow screens. */
+.katex {
+  overflow-x: auto;
+  display: block !important;
+}
+
+/* --- Respect reduced motion (no CSS transitions/animations) --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }

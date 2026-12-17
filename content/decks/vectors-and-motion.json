@@ -1,0 +1,116 @@
+{
+  "id": "vectors-and-motion",
+  "slug": "vectors-and-motion",
+  "title": "Vectors & Motion",
+  "subject": "Physics",
+  "gradeLevel": "High School",
+  "tags": ["vectors", "kinematics", "motion"],
+  "description": "Learn how vectors describe motion — from components and addition to projectile trajectories.",
+  "shortLabel": "Watch the Short",
+  "cards": [
+    {
+      "id": "v1-what-is-a-vector",
+      "type": "intuition",
+      "title": "What is a vector?",
+      "hook": "A vector is a quantity that has both magnitude and direction — like velocity, force, or displacement — drawn as an arrow.",
+      "takeaway": "Vectors = magnitude + direction."
+    },
+    {
+      "id": "v2-vector-components",
+      "type": "intuition",
+      "title": "Vector components",
+      "hook": "Any vector can be split into horizontal (x) and vertical (y) components, like casting shadows on two axes.",
+      "takeaway": "Components = projections onto axes."
+    },
+    {
+      "id": "v3-component-equation",
+      "type": "formula",
+      "title": "Vector components",
+      "equation": "v_x = v\\cos\\theta \\qquad v_y = v\\sin\\theta",
+      "variables": [
+        { "symbol": "v", "meaning": "Magnitude of the vector" },
+        { "symbol": "\\theta", "meaning": "Angle from the x-axis" },
+        { "symbol": "v_x", "meaning": "Horizontal component" },
+        { "symbol": "v_y", "meaning": "Vertical component" }
+      ]
+    },
+    {
+      "id": "v4-vector-addition",
+      "type": "interactive",
+      "title": "Vector addition",
+      "variant": "vector-addition",
+      "description": "Drag the two vectors to see how they add head-to-tail into a resultant.",
+      "sliders": [
+        { "id": "aMag", "label": "Vector A magnitude", "unit": "units", "min": 1, "max": 5, "step": 0.5, "value": 3 },
+        { "id": "aAng", "label": "Vector A angle", "unit": "°", "min": 0, "max": 90, "step": 5, "value": 30 },
+        { "id": "bMag", "label": "Vector B magnitude", "unit": "units", "min": 1, "max": 5, "step": 0.5, "value": 2 },
+        { "id": "bAng", "label": "Vector B angle", "unit": "°", "min": 0, "max": 90, "step": 5, "value": 60 }
+      ]
+    },
+    {
+      "id": "v5-projectile-motion",
+      "type": "intuition",
+      "title": "Projectile motion",
+      "hook": "A projectile moves horizontally at constant speed while accelerating downward under gravity — a parabola.",
+      "takeaway": "Horizontal and vertical motion are independent."
+    },
+    {
+      "id": "v6-projectile-equations",
+      "type": "formula",
+      "title": "Projectile trajectory",
+      "equation": "x = v\\cos\\theta\\cdot t \\qquad y = v\\sin\\theta\\cdot t - \\frac{1}{2}gt^2",
+      "variables": [
+        { "symbol": "v", "meaning": "Launch speed" },
+        { "symbol": "\\theta", "meaning": "Launch angle" },
+        { "symbol": "t", "meaning": "Time" },
+        { "symbol": "g", "meaning": "Acceleration due to gravity" }
+      ]
+    },
+    {
+      "id": "v7-projectile-interactive",
+      "type": "interactive",
+      "title": "Projectile launcher",
+      "variant": "projectile-motion",
+      "description": "Set launch speed and angle to see the trajectory, range, and apex height.",
+      "sliders": [
+        { "id": "speed", "label": "Launch speed", "unit": "m/s", "min": 5, "max": 30, "step": 1, "value": 15 },
+        { "id": "angle", "label": "Launch angle", "unit": "°", "min": 0, "max": 90, "step": 5, "value": 45 }
+      ]
+    },
+    {
+      "id": "v8-quiz-components",
+      "type": "quiz",
+      "title": "Check yourself: components",
+      "question": "If a vector points straight up, what is its horizontal component?",
+      "options": [
+        { "id": "a", "text": "Equal to its magnitude" },
+        { "id": "c", "text": "Half its magnitude" },
+        { "id": "d", "text": "Undefined" },
+        { "id": "b", "text": "Zero" }
+      ],
+      "correctId": "b",
+      "explanation": "A vector pointing straight up has no horizontal (x) component, so v_x = 0."
+    },
+    {
+      "id": "v9-quiz-projectile",
+      "type": "quiz",
+      "title": "Check yourself: projectile",
+      "question": "At the top of its arc, a projectile's vertical velocity is:",
+      "options": [
+        { "id": "a", "text": "Maximum" },
+        { "id": "c", "text": "Equal to gravity" },
+        { "id": "b", "text": "Zero" },
+        { "id": "d", "text": "Negative" }
+      ],
+      "correctId": "b",
+      "explanation": "At the apex, the projectile momentarily stops moving upward before falling — vertical velocity is zero."
+    },
+    {
+      "id": "v10-takeaway",
+      "type": "intuition",
+      "title": "Key takeaway",
+      "hook": "Vectors and projectile motion unify under one idea: break motion into independent x and y components.",
+      "takeaway": "Components make motion simple."
+    }
+  ]
+}

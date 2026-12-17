@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Math in Motion
 
-## Getting Started
+Math in Motion is a free, ad-free, offline-capable PWA that teaches STEM concepts through short, vertical swipe-card lessons. There is no backend, login, database, or payment system: decks are bundled JSON, interactive simulations run entirely in the browser, and progress is saved in `localStorage`.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # start the dev server at http://localhost:3000
+npm run build    # production build (statically prerendered pages)
+npm run start    # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other helpful checks:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run validate:decks   # validate content/decks/*.json
+npm run check:airfoil    # dev-only airfoil slider mapping check
+npm run lint             # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+- `content/decks/` — JSON deck definitions (`waves-intro.json`, `vectors-and-motion.json`, `fluid-mechanics.json`).
+- `src/app/` — Next.js App Router pages (`/`, `/deck/[slug]`, `/explore`, `/for-you`, `/offline`) and global styles.
+- `src/components/` — card renderers, the swipe deck shell, interactive simulations, and service-worker registration.
+- `src/lib/` — shared types, the deck registry, `localStorage` persistence, and small utilities.
+- `public/sw.js` — service worker that precaches the app shell and serves stale-while-revalidate pages/content with an offline fallback.
+- `public/media/` — pre-rendered Manim videos and images (see `public/media/README.md`).
+- `scripts/validate-decks.mjs` — deck/schema validator used as a CI gate.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a deck
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create `content/decks/<slug>.json`. The filename (without `.json`) should match the deck's `slug`.
+2. Register the JSON import and entry in `src/lib/decks.ts`.
+3. Run `npm run validate:decks` to check the schema, slider ids, and media paths.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Deck schema summary
 
-## Deploy on Vercel
+Required deck fields:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+{
+  "id": "my-deck",
+  "slug": "my-deck",
+  "title": "My Deck",
+  "cards": []
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Optional deck fields: `subject`, `gradeLevel`, `tags`, `description`, `shortLabel`, and `shortUrl` (use the real Short video URL per deck; omit `shortUrl` if there is no video link).
+
+Every card requires `id` (unique within the deck), `type` (`intuition`, `formula`, `interactive`, or `quiz`), and `title`. Cards may also include optional `mediaUrl` (a path under `/media/`), `mediaType` (`"video"` default or `"image"`), and `mediaAlt`.
+
+### Card types
+
+- `intuition` — `hook` and `takeaway` strings.
+- `formula` — `equation` (LaTeX, rendered with KaTeX) and `variables`: `[{ "symbol": "v", "meaning": "velocity" }]`.
+- `interactive` — `variant`, `description`, and `sliders`: `[{ "id", "label", "unit", "min", "max", "step", "value" }]`.
+- `quiz` — `question`, `options` (`[{ "id", "text" }]`), `correctId`, and `explanation`.
+
+### Interactive variants
+
+Slider ids must match the variant's expected ids (the validator enforces this):
+
+- `sine-wave` — `amp`, `freq`
+- `vector-addition` — `aMag`, `aAng`, `bMag`, `bAng`
+- `projectile-motion` — `speed`, `angle`
+- `airfoil-flow` — `aoa`, `thickness`, `camber`
+
+### Media
+
+Place Manim-rendered assets in `public/media/` and reference them from cards as `/media/<filename>`. See `public/media/README.md` for supported formats and an example.
+
+### Before release
+
+Add a real `shortUrl` to each deck once its Short is published; until then the 'Watch the Short' button is hidden.

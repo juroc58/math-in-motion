@@ -1,0 +1,4836 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: public/katex/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+content/
+  decks/
+    fluid-mechanics.json
+    vectors-and-motion.json
+    waves-intro.json
+public/
+  media/
+    README.md
+    wave-propagation.svg
+  file.svg
+  globe.svg
+  icon-192.png
+  icon-512.png
+  icon-maskable-512.png
+  icon.png
+  icon.svg
+  manifest.json
+  next.svg
+  sw.js
+  vercel.svg
+  window.svg
+scripts/
+  check-airfoil-mapping.mjs
+  validate-decks.mjs
+src/
+  app/
+    deck/
+      [slug]/
+        page.tsx
+    explore/
+      ExploreContent.tsx
+      page.tsx
+    for-you/
+      page.tsx
+    offline/
+      page.tsx
+    apple-icon.png
+    globals.css
+    icon.svg
+    layout.tsx
+    page.tsx
+  components/
+    CardShell.tsx
+    FormulaCard.tsx
+    InteractivePlotCard.tsx
+    IntuitionCard.tsx
+    ManimMedia.tsx
+    QuizCard.tsx
+    sw-registration.tsx
+    SwipeDeck.tsx
+  lib/
+    decks.ts
+    storage.ts
+    types.ts
+    utils.ts
+.gitignore
+AGENTS.md
+eslint.config.mjs
+next.config.ts
+package.json
+README.md
+REPOMIX.xml
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="content/decks/fluid-mechanics.json">
+{
+  "id": "fluid-mechanics",
+  "slug": "fluid-mechanics",
+  "title": "Fluid Mechanics & Lift",
+  "subject": "Engineering",
+  "gradeLevel": "Undergraduate",
+  "tags": ["fluids", "bernoulli", "aerodynamics"],
+  "description": "Understand fluid continuity, Bernoulli's principle, and how airfoils generate lift.",
+  "shortLabel": "Watch the Short",
+  "cards": [
+    {
+      "id": "f1-what-is-fluid-mechanics",
+      "type": "intuition",
+      "title": "What is fluid mechanics?",
+      "hook": "Fluid mechanics is the study of how liquids and gases move and the forces they exert — from blood flowing through veins to air rushing over a jet wing.",
+      "takeaway": "Fluids flow, and their flow follows predictable laws."
+    },
+    {
+      "id": "f2-continuity-concept",
+      "type": "intuition",
+      "title": "Continuity equation concept",
+      "hook": "For an incompressible fluid flowing through a pipe, the same amount of fluid must pass through every cross-section per second. When the pipe narrows, the fluid speeds up.",
+      "takeaway": "Narrower pipe = faster flow."
+    },
+    {
+      "id": "f3-continuity-equation",
+      "type": "formula",
+      "title": "Continuity equation",
+      "equation": "A_1 v_1 = A_2 v_2",
+      "variables": [
+        { "symbol": "A_1", "meaning": "Cross-sectional area at point 1" },
+        { "symbol": "v_1", "meaning": "Fluid velocity at point 1" },
+        { "symbol": "A_2", "meaning": "Cross-sectional area at point 2" },
+        { "symbol": "v_2", "meaning": "Fluid velocity at point 2" }
+      ]
+    },
+    {
+      "id": "f4-bernoulli-concept",
+      "type": "intuition",
+      "title": "Bernoulli's principle",
+      "hook": "As the speed of a moving fluid increases, its pressure decreases. This trade-off between speed and pressure is what lets airplanes fly.",
+      "takeaway": "Faster flow = lower pressure."
+    },
+    {
+      "id": "f5-bernoulli-equation",
+      "type": "formula",
+      "title": "Bernoulli's equation",
+      "equation": "P + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{const}",
+      "variables": [
+        { "symbol": "P", "meaning": "Static pressure" },
+        { "symbol": "\\rho", "meaning": "Fluid density" },
+        { "symbol": "v", "meaning": "Fluid velocity" },
+        { "symbol": "g", "meaning": "Acceleration due to gravity" },
+        { "symbol": "h", "meaning": "Height above reference" }
+      ]
+    },
+    {
+      "id": "f6-airfoil-flow",
+      "type": "interactive",
+      "title": "Airfoil flow visualization",
+      "variant": "airfoil-flow",
+      "description": "Adjust the angle of attack to see how streamlines deflect over the airfoil and how lift coefficient changes.",
+      "sliders": [
+        { "id": "aoa", "label": "Angle of attack", "unit": "°", "min": -5, "max": 15, "step": 1, "value": 8 },
+        { "id": "thickness", "label": "Thickness", "unit": "%", "min": 6, "max": 20, "step": 1, "value": 12 },
+        { "id": "camber", "label": "Camber", "unit": "%", "min": 0, "max": 8, "step": 1, "value": 2 }
+      ]
+    },
+    {
+      "id": "f7-quiz-continuity",
+      "type": "quiz",
+      "title": "Check yourself: continuity",
+      "question": "If a pipe narrows to half its original cross-sectional area, what happens to the fluid velocity?",
+      "options": [
+        { "id": "a", "text": "It halves" },
+        { "id": "c", "text": "It stays the same" },
+        { "id": "b", "text": "It doubles" },
+        { "id": "d", "text": "It quadruples" }
+      ],
+      "correctId": "b",
+      "explanation": "From A₁v₁ = A₂v₂, if A₂ = A₁/2, then v₂ = 2v₁. The velocity doubles."
+    },
+    {
+      "id": "f8-quiz-bernoulli",
+      "type": "quiz",
+      "title": "Check yourself: Bernoulli",
+      "question": "According to Bernoulli's principle, what happens to pressure when fluid speed increases?",
+      "options": [
+        { "id": "b", "text": "Pressure decreases" },
+        { "id": "a", "text": "Pressure increases" },
+        { "id": "c", "text": "Pressure stays the same" },
+        { "id": "d", "text": "Pressure becomes zero" }
+      ],
+      "correctId": "b",
+      "explanation": "Bernoulli's principle states that faster-moving fluid exerts lower pressure — a key principle behind lift."
+    },
+    {
+      "id": "f9-airfoil-lift",
+      "type": "intuition",
+      "title": "How airfoils generate lift",
+      "hook": "An airfoil deflects air downward, and the air pushes back up. Pressure ends up lower above the wing and higher below it. Angle of attack and camber both control how much.",
+      "takeaway": "Lift comes from turning the air: angle of attack and camber set how much."
+    },
+    {
+      "id": "f9b-quiz-aoa",
+      "type": "quiz",
+      "title": "Check yourself: angle of attack",
+      "question": "A symmetric airfoil (no camber) is tilted upward into the wind. What happens to lift?",
+      "options": [
+        { "id": "a", "text": "None, it needs curvature to make lift" },
+        { "id": "c", "text": "It produces drag only" },
+        { "id": "d", "text": "Lift is the same at every angle" },
+        { "id": "b", "text": "It produces lift" }
+      ],
+      "correctId": "b",
+      "explanation": "Tilting the foil deflects air downward and speeds air up over the top. Camber adds lift at 0 degrees, but angle of attack alone is enough."
+    },
+    {
+      "id": "f10-takeaway",
+      "type": "intuition",
+      "title": "Key takeaway",
+      "hook": "Fluid mechanics governs everything from blood flow to airplane wings. Two simple ideas — continuity and Bernoulli — explain most of it.",
+      "takeaway": "Continuity + Bernoulli = fluid mastery."
+    }
+  ]
+}
+</file>
+
+<file path="content/decks/vectors-and-motion.json">
+{
+  "id": "vectors-and-motion",
+  "slug": "vectors-and-motion",
+  "title": "Vectors & Motion",
+  "subject": "Physics",
+  "gradeLevel": "High School",
+  "tags": ["vectors", "kinematics", "motion"],
+  "description": "Learn how vectors describe motion — from components and addition to projectile trajectories.",
+  "shortLabel": "Watch the Short",
+  "cards": [
+    {
+      "id": "v1-what-is-a-vector",
+      "type": "intuition",
+      "title": "What is a vector?",
+      "hook": "A vector is a quantity that has both magnitude and direction — like velocity, force, or displacement — drawn as an arrow.",
+      "takeaway": "Vectors = magnitude + direction."
+    },
+    {
+      "id": "v2-vector-components",
+      "type": "intuition",
+      "title": "Vector components",
+      "hook": "Any vector can be split into horizontal (x) and vertical (y) components, like casting shadows on two axes.",
+      "takeaway": "Components = projections onto axes."
+    },
+    {
+      "id": "v3-component-equation",
+      "type": "formula",
+      "title": "Vector components",
+      "equation": "v_x = v\\cos\\theta \\qquad v_y = v\\sin\\theta",
+      "variables": [
+        { "symbol": "v", "meaning": "Magnitude of the vector" },
+        { "symbol": "\\theta", "meaning": "Angle from the x-axis" },
+        { "symbol": "v_x", "meaning": "Horizontal component" },
+        { "symbol": "v_y", "meaning": "Vertical component" }
+      ]
+    },
+    {
+      "id": "v4-vector-addition",
+      "type": "interactive",
+      "title": "Vector addition",
+      "variant": "vector-addition",
+      "description": "Drag the two vectors to see how they add head-to-tail into a resultant.",
+      "sliders": [
+        { "id": "aMag", "label": "Vector A magnitude", "unit": "units", "min": 1, "max": 5, "step": 0.5, "value": 3 },
+        { "id": "aAng", "label": "Vector A angle", "unit": "°", "min": 0, "max": 90, "step": 5, "value": 30 },
+        { "id": "bMag", "label": "Vector B magnitude", "unit": "units", "min": 1, "max": 5, "step": 0.5, "value": 2 },
+        { "id": "bAng", "label": "Vector B angle", "unit": "°", "min": 0, "max": 90, "step": 5, "value": 60 }
+      ]
+    },
+    {
+      "id": "v5-projectile-motion",
+      "type": "intuition",
+      "title": "Projectile motion",
+      "hook": "A projectile moves horizontally at constant speed while accelerating downward under gravity — a parabola.",
+      "takeaway": "Horizontal and vertical motion are independent."
+    },
+    {
+      "id": "v6-projectile-equations",
+      "type": "formula",
+      "title": "Projectile trajectory",
+      "equation": "x = v\\cos\\theta\\cdot t \\qquad y = v\\sin\\theta\\cdot t - \\frac{1}{2}gt^2",
+      "variables": [
+        { "symbol": "v", "meaning": "Launch speed" },
+        { "symbol": "\\theta", "meaning": "Launch angle" },
+        { "symbol": "t", "meaning": "Time" },
+        { "symbol": "g", "meaning": "Acceleration due to gravity" }
+      ]
+    },
+    {
+      "id": "v7-projectile-interactive",
+      "type": "interactive",
+      "title": "Projectile launcher",
+      "variant": "projectile-motion",
+      "description": "Set launch speed and angle to see the trajectory, range, and apex height.",
+      "sliders": [
+        { "id": "speed", "label": "Launch speed", "unit": "m/s", "min": 5, "max": 30, "step": 1, "value": 15 },
+        { "id": "angle", "label": "Launch angle", "unit": "°", "min": 0, "max": 90, "step": 5, "value": 45 }
+      ]
+    },
+    {
+      "id": "v8-quiz-components",
+      "type": "quiz",
+      "title": "Check yourself: components",
+      "question": "If a vector points straight up, what is its horizontal component?",
+      "options": [
+        { "id": "a", "text": "Equal to its magnitude" },
+        { "id": "c", "text": "Half its magnitude" },
+        { "id": "d", "text": "Undefined" },
+        { "id": "b", "text": "Zero" }
+      ],
+      "correctId": "b",
+      "explanation": "A vector pointing straight up has no horizontal (x) component, so v_x = 0."
+    },
+    {
+      "id": "v9-quiz-projectile",
+      "type": "quiz",
+      "title": "Check yourself: projectile",
+      "question": "At the top of its arc, a projectile's vertical velocity is:",
+      "options": [
+        { "id": "a", "text": "Maximum" },
+        { "id": "c", "text": "Equal to gravity" },
+        { "id": "b", "text": "Zero" },
+        { "id": "d", "text": "Negative" }
+      ],
+      "correctId": "b",
+      "explanation": "At the apex, the projectile momentarily stops moving upward before falling — vertical velocity is zero."
+    },
+    {
+      "id": "v10-takeaway",
+      "type": "intuition",
+      "title": "Key takeaway",
+      "hook": "Vectors and projectile motion unify under one idea: break motion into independent x and y components.",
+      "takeaway": "Components make motion simple."
+    }
+  ]
+}
+</file>
+
+<file path="content/decks/waves-intro.json">
+{
+  "id": "waves-intro",
+  "slug": "waves-intro",
+  "title": "Waves & Oscillation",
+  "subject": "Physics",
+  "gradeLevel": "High School",
+  "tags": ["waves", "oscillation", "trigonometry"],
+  "description": "Explore amplitude, frequency, wavelength, and wave speed with interactive graphs.",
+  "shortLabel": "Watch the Short",
+  "cards": [
+    {
+      "id": "w1-what-is-a-wave",
+      "type": "intuition",
+      "title": "What is a wave?",
+      "hook": "A wave is a disturbance that travels through space or matter, carrying energy from one place to another — without carrying the matter itself with it.",
+      "takeaway": "Waves transport energy, not stuff."
+    },
+    {
+      "id": "w2-transverse-vs-longitudinal",
+      "type": "intuition",
+      "title": "Transverse vs. longitudinal",
+      "hook": "In a transverse wave the medium moves up-and-down while the wave travels sideways (like a rope shake or light). In a longitudinal wave the medium pushes back-and-forth in the same direction the wave travels (like sound).",
+      "takeaway": "Transverse = perpendicular motion; longitudinal = parallel motion."
+    },
+    {
+      "id": "w3-sine-equation",
+      "type": "formula",
+      "title": "The sine wave",
+      "equation": "y(x,t)=A\\sin(kx-\\omega t+\\phi)",
+      "variables": [
+        { "symbol": "A", "meaning": "Amplitude (peak displacement)" },
+        { "symbol": "k", "meaning": "Wavenumber = 2π/λ" },
+        { "symbol": "x", "meaning": "Position" },
+        { "symbol": "\\omega", "meaning": "Angular frequency = 2πf" },
+        { "symbol": "t", "meaning": "Time" },
+        { "symbol": "\\phi", "meaning": "Phase constant" }
+      ]
+    },
+    {
+      "id": "w4-wave-playground",
+      "type": "interactive",
+      "title": "Wave playground",
+      "variant": "sine-wave",
+      "description": "Drag amplitude and frequency to see the wave change in real time.",
+      "sliders": [
+        { "id": "amp", "label": "Amplitude", "unit": "A", "min": 0.2, "max": 2.0, "step": 0.1, "value": 1.0 },
+        { "id": "freq", "label": "Frequency", "unit": "f (Hz)", "min": 0.5, "max": 4.0, "step": 0.1, "value": 1.0 }
+      ]
+    },
+    {
+      "id": "w5-period-and-frequency",
+      "type": "intuition",
+      "title": "Period and frequency",
+      "hook": "The period T is the time for one full cycle. Frequency f is how many cycles happen per second. They are inverses of each other.",
+      "takeaway": "Short period = high frequency; long period = low frequency."
+    },
+    {
+      "id": "w6-period-equation",
+      "type": "formula",
+      "title": "Period & frequency",
+      "equation": "T=\\frac{1}{f} \\qquad f=\\frac{1}{T} \\qquad \\omega=2\\pi f",
+      "variables": [
+        { "symbol": "T", "meaning": "Period (seconds per cycle)" },
+        { "symbol": "f", "meaning": "Frequency (cycles per second, Hz)" },
+        { "symbol": "\\omega", "meaning": "Angular frequency (rad/s)" }
+      ]
+    },
+    {
+      "id": "w7-wave-speed",
+      "type": "formula",
+      "title": "Wave speed",
+      "equation": "v=\\lambda f=\\frac{\\omega}{k}",
+      "variables": [
+        { "symbol": "v", "meaning": "Wave speed" },
+        { "symbol": "\\lambda", "meaning": "Wavelength (distance per cycle)" },
+        { "symbol": "f", "meaning": "Frequency" }
+      ]
+    },
+    {
+      "id": "w8-quiz-amplitude",
+      "type": "quiz",
+      "title": "Check yourself: amplitude",
+      "question": "In y = A·sin(...), what does A control?",
+      "options": [
+        { "id": "b", "text": "How fast it oscillates" },
+        { "id": "c", "text": "The wavelength" },
+        { "id": "a", "text": "How tall the wave is" },
+        { "id": "d", "text": "The direction it travels" }
+      ],
+      "correctId": "a",
+      "explanation": "A is the amplitude: the maximum displacement from the center line, i.e. how tall the wave is."
+    },
+    {
+      "id": "w9-quiz-frequency",
+      "type": "quiz",
+      "title": "Check yourself: frequency",
+      "question": "If a wave completes 5 cycles in 2 seconds, what is its frequency?",
+      "options": [
+        { "id": "a", "text": "0.4 Hz" },
+        { "id": "b", "text": "2.5 Hz" },
+        { "id": "c", "text": "5 Hz" },
+        { "id": "d", "text": "10 Hz" }
+      ],
+      "correctId": "b",
+      "explanation": "f = cycles / time = 5 / 2 = 2.5 Hz."
+    },
+    {
+      "id": "w10-takeaway",
+      "type": "intuition",
+      "title": "Key takeaway",
+      "hook": "All waves — light, sound, water — share the same underlying math: amplitude, frequency, wavelength, and speed.",
+      "takeaway": "One equation, many phenomena."
+    }
+  ]
+}
+</file>
+
+<file path="public/media/README.md">
+# Math in Motion — Manim Media Assets
+
+Place pre-rendered Manim media assets here for use in deck cards.
+
+## Usage
+
+Add optional `mediaUrl`, `mediaType`, and `mediaAlt` fields to any card in
+`content/decks/*.json`:
+
+```json
+{
+  "id": "w1-example",
+  "type": "intuition",
+  "title": "Wave propagation",
+  "hook": "...",
+  "takeaway": "...",
+  "mediaUrl": "/media/wave-propagation.mp4",
+  "mediaType": "video",
+  "mediaAlt": "A Manim animation showing wave propagation through a medium"
+}
+```
+
+- `mediaUrl`: Path relative to `public/`, e.g. `/media/wave-propagation.mp4`
+- `mediaType`: `"video"` (default) or `"image"`
+- `mediaAlt`: Accessibility alt text
+
+All media fields are optional — existing cards without them are unaffected.
+
+## Recommended formats
+
+- Video: `.mp4` (H.264), `.webm`
+- Image: `.png`, `.jpg`, `.svg`
+
+Render Manim animations with `manim -pql` or `manim -pqh` and place the
+output file in this directory.
+</file>
+
+<file path="public/media/wave-propagation.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="#f8fafc" />
+  <path
+    d="M20 180 Q 80 140 140 180 T 260 180 T 380 180 T 500 180 T 620 180"
+    fill="none"
+    stroke="url(#waveGrad)"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <circle cx="20" cy="180" r="8" fill="#2563eb" />
+  <circle cx="620" cy="180" r="8" fill="#2563eb" />
+  <text x="320" y="320" font-family="sans-serif" font-size="16" font-weight="600" fill="#334155" text-anchor="middle">Wave propagation — amplitude &amp; frequency</text>
+  <text x="320" y="345" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Math in Motion • Manim media asset</text>
+</svg>
+</file>
+
+<file path="public/icon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#fbbf24" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" rx="160" fill="#0b1320" />
+  <circle cx="400" cy="410" r="230" fill="url(#coreGlow)" />
+
+  <!-- top and left loops -->
+  <path
+    d="M404 290 C374 248 376 182 404 165 C432 182 434 248 404 290 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M232 452 C205 432 168 432 160 452 C168 472 205 472 232 452 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- four-point star body -->
+  <path
+    d="M404 290 Q359 396 232 452 Q350 494 400 635 Q453 494 578 452 Q446 396 404 290 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- right loop leading into the amber particle -->
+  <path
+    d="M578 452 C596 440 618 438 634 450 C618 464 596 464 578 452 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- glowing amber particle -->
+  <circle cx="634" cy="450" r="62" fill="url(#amberGlow)" />
+  <circle cx="634" cy="450" r="27" fill="#fbbf24" />
+  <circle cx="634" cy="450" r="9" fill="#fff7d6" />
+</svg>
+</file>
+
+<file path="public/manifest.json">
+{
+  "name": "Math in Motion",
+  "short_name": "MathInMotion",
+  "description": "Free, ad-free, mobile-first STEM lessons you can swipe through.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1320",
+  "theme_color": "#0b1320",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
+</file>
+
+<file path="public/sw.js">
+/**
+ * public/sw.js
+ *
+ * Lightweight, dependency-free service worker for Math in Motion.
+ *
+ * Strategy:
+ *  - HTML shell routes (/, /explore, /offline) and /deck/*, /for-you pages use
+ *    stale-while-revalidate: serve cached page instantly then refresh in the
+ *    background into the runtime cache. Fresh runtime entries are checked
+ *    before any precached shell copy so updates are actually read back.
+ *  - Static shell assets (/manifest.json, /icon.svg, /katex/katex.min.css)
+ *    are precached on install and served cache-first.
+ *  - Immutable /_next/static/* assets are served cache-first.
+ *  - /_next/data/* route JSON is served cache-first.
+ *  - /media/* assets: network-first with cache fallback.
+ *  - /offline is served as a fallback for failed navigation requests when no
+ *    cached copy of the requested page exists.
+ *
+ * Register only in production builds via src/components/sw-registration.tsx so
+ * Next.js dev / HMR is never interrupted.
+ */
+
+// Bump CACHE_NAME on any release that adds, removes, or changes a shell asset
+// so stale shell entries from previous deploys are discarded on activate.
+const CACHE_NAME = "mim-shell-v5";
+const RUNTIME_CACHE = "mim-runtime-v1";
+const OFFLINE_URL = "/offline";
+
+const SHELL_HTML_PATHS = ["/", "/explore", OFFLINE_URL];
+const SHELL_STATIC_ASSETS = [
+  "/manifest.json",
+  "/icon.svg",
+  "/katex/katex.min.css",
+];
+const SHELL_ASSETS = [...SHELL_HTML_PATHS, ...SHELL_STATIC_ASSETS];
+
+const CACHE_FIRST_PREFIXES = ["/_next/static/", "/_next/data/"];
+const SWR_PREFIXES = ["/deck/", "/explore", "/for-you"]; // stale-while-revalidate: pages
+const NETWORK_FIRST_PREFIXES = ["/media/"]; // media assets: network-first
+
+function isShellHtml(url) {
+  return SHELL_HTML_PATHS.includes(url.pathname);
+}
+
+function isShellStatic(url) {
+  return SHELL_STATIC_ASSETS.includes(url.pathname);
+}
+
+function cacheFirst(url) {
+  return CACHE_FIRST_PREFIXES.some((p) => url.pathname.startsWith(p));
+}
+
+function swr(url) {
+  return isShellHtml(url) || SWR_PREFIXES.some((p) => url.pathname.startsWith(p));
+}
+
+function networkFirst(url) {
+  return NETWORK_FIRST_PREFIXES.some((p) => url.pathname.startsWith(p));
+}
+
+function putInRuntimeCache(request, response) {
+  // Clone synchronously before the response body can be consumed.
+  const copy = response.clone();
+  caches
+    .open(RUNTIME_CACHE)
+    .then((cache) => cache.put(request, copy))
+    .catch(() => {});
+}
+
+function matchFresh(request) {
+  return caches
+    .open(RUNTIME_CACHE)
+    .then((c) => c.match(request))
+    .then((hit) => hit || caches.match(request));
+}
+
+function offlineFallback() {
+  return caches
+    .match(OFFLINE_URL)
+    .then((cached) => cached || Response.error());
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        // Precache each asset individually so one missing file doesn't fail install.
+        Promise.allSettled(SHELL_ASSETS.map((asset) => cache.add(asset)))
+      )
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== CACHE_NAME && k !== RUNTIME_CACHE)
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+
+  // Only handle same-origin GET requests.
+  if (url.origin !== self.location.origin || request.method !== "GET") {
+    return;
+  }
+
+  // HTML shell routes and deck pages: stale-while-revalidate. Serve any cached
+  // page instantly, then refresh it in the background for the next visit.
+  if (swr(url)) {
+    event.respondWith(
+      matchFresh(request).then((cached) => {
+        const fetchPromise = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              putInRuntimeCache(request, response);
+            }
+            return response;
+          })
+          .catch(() => {
+            if (request.mode === "navigate") return offlineFallback();
+            return matchFresh(request).then(
+              (fallback) => fallback || Response.error()
+            );
+          });
+        return cached || fetchPromise;
+      })
+    );
+    return;
+  }
+
+  // Static shell assets: cache-first (precached at install).
+  if (isShellStatic(url)) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request))
+    );
+    return;
+  }
+
+  // Immutable assets & route JSON: cache-first.
+  if (cacheFirst(url)) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request))
+    );
+    return;
+  }
+
+  // Media assets: network-first with cache fallback.
+  if (networkFirst(url)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            putInRuntimeCache(request, response);
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => cached || Response.error())
+        )
+    );
+    return;
+  }
+
+  // Any other navigation: try the network, then fall back to /offline.
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request).catch(() => offlineFallback()));
+    return;
+  }
+});
+</file>
+
+<file path="scripts/check-airfoil-mapping.mjs">
+/**
+ * scripts/check-airfoil-mapping.mjs
+ *
+ * Dev-only check that the airfoil slider values match the real thickness and
+ * camber ratios of the mapped Joukowski outline. Mirrors the mapping in
+ * src/components/InteractivePlotCard.tsx (joukowskiCore + mapCircle).
+ *
+ * Usage: node scripts/check-airfoil-mapping.mjs
+ */
+
+const TOLERANCE_PCT = 1.5;
+const OUTLINE_POINTS = 7200;
+const BINS = 400;
+
+const cdiv = (a, b) => {
+  const d = b[0] * b[0] + b[1] * b[1];
+  return [
+    (a[0] * b[0] + a[1] * b[1]) / d,
+    (a[1] * b[0] - a[0] * b[1]) / d,
+  ];
+};
+
+function mappedOutline(thickness, camber) {
+  const m = thickness * 0.0087;
+  const h = camber * 0.0227;
+  const a = Math.hypot(1 + m, h);
+  const z0 = [-m, h];
+  const pts = [];
+  for (let i = 0; i < OUTLINE_POINTS; i++) {
+    const th = (i / OUTLINE_POINTS) * 2 * Math.PI;
+    const z = [z0[0] + a * Math.cos(th), z0[1] + a * Math.sin(th)];
+    const iz = cdiv([1, 0], z);
+    pts.push([z[0] + iz[0], z[1] + iz[1]]);
+  }
+  return pts;
+}
+
+/** Measure real thickness (% chord) and max camber (% chord) from an outline. */
+function measure(thickness, camber) {
+  const pts = mappedOutline(thickness, camber);
+  let xmin = Infinity;
+  let xmax = -Infinity;
+  let ymin = Infinity;
+  let ymax = -Infinity;
+  let le = pts[0];
+  let te = pts[0];
+
+  for (const p of pts) {
+    if (p[0] < xmin) {
+      xmin = p[0];
+      le = p;
+    }
+    if (p[0] > xmax) {
+      xmax = p[0];
+      te = p;
+    }
+    if (p[1] < ymin) ymin = p[1];
+    if (p[1] > ymax) ymax = p[1];
+  }
+
+  const chord = xmax - xmin;
+  const thicknessPct = ((ymax - ymin) / chord) * 100;
+
+  const upper = Array(BINS).fill(-Infinity);
+  const lower = Array(BINS).fill(Infinity);
+  for (const p of pts) {
+    const idx = Math.min(
+      BINS - 1,
+      Math.max(0, Math.floor(((p[0] - xmin) / chord) * BINS)),
+    );
+    if (p[1] > upper[idx]) upper[idx] = p[1];
+    if (p[1] < lower[idx]) lower[idx] = p[1];
+  }
+
+  let maxCamber = 0;
+  for (let i = 0; i < BINS; i++) {
+    if (!Number.isFinite(upper[i]) || !Number.isFinite(lower[i])) continue;
+    const x = xmin + ((i + 0.5) / BINS) * chord;
+    const t = (x - le[0]) / (te[0] - le[0]);
+    const chordLineY = le[1] + t * (te[1] - le[1]);
+    const midlineY = (upper[i] + lower[i]) / 2;
+    maxCamber = Math.max(maxCamber, Math.abs(midlineY - chordLineY));
+  }
+  const camberPct = (maxCamber / chord) * 100;
+
+  return { thicknessPct, camberPct };
+}
+
+const checks = [
+  // thickness endpoints and default, with default camber
+  { kind: "thickness", thickness: 6, camber: 2, expected: 6 },
+  { kind: "thickness", thickness: 12, camber: 2, expected: 12 },
+  { kind: "thickness", thickness: 20, camber: 2, expected: 20 },
+  // camber endpoints and default, with default thickness
+  { kind: "camber", thickness: 12, camber: 0, expected: 0 },
+  { kind: "camber", thickness: 12, camber: 2, expected: 2 },
+  { kind: "camber", thickness: 12, camber: 8, expected: 8 },
+];
+
+let failed = 0;
+for (const c of checks) {
+  const { thicknessPct, camberPct } = measure(c.thickness, c.camber);
+  const actual = c.kind === "thickness" ? thicknessPct : camberPct;
+  const diff = Math.abs(actual - c.expected);
+  const ok = diff <= TOLERANCE_PCT;
+  if (!ok) failed++;
+  console.log(
+    `${ok ? "✓" : "✖"} ${c.kind} (thickness=${c.thickness}, camber=${c.camber}): expected ${c.expected}%, measured ${actual.toFixed(2)}% (Δ ${diff.toFixed(2)} pp)`,
+  );
+}
+
+if (failed > 0) {
+  console.error(`\n${failed} airfoil mapping check(s) failed.`);
+  process.exit(1);
+}
+console.log(`\n✓ Airfoil mapping matches slider values within ${TOLERANCE_PCT} percentage points.`);
+</file>
+
+<file path="scripts/validate-decks.mjs">
+/**
+ * scripts/validate-decks.mjs
+ *
+ * Validates every JSON deck definition in content/decks/*.json against the
+ * Math in Motion deck/card schema. Exits non-zero if any deck is invalid so it
+ * can be used as a CI gate (`npm run validate:decks`).
+ *
+ * Usage: node scripts/validate-decks.mjs
+ */
+
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DECKS_DIR = path.join(ROOT, "content", "decks");
+const PUBLIC_DIR = path.join(ROOT, "public");
+
+const VALID_TYPES = ["intuition", "formula", "interactive", "quiz"];
+const VALID_VARIANTS = ["sine-wave", "vector-addition", "projectile-motion", "airfoil-flow"];
+
+// Slider ids each interactive variant reads. Keep in sync with
+// VARIANT_SLIDERS in src/components/InteractivePlotCard.tsx.
+const VARIANT_SLIDER_IDS = {
+  "airfoil-flow": ["aoa", "thickness", "camber"],
+  "sine-wave": ["amp", "freq"],
+  "vector-addition": ["aMag", "aAng", "bMag", "bAng"],
+  "projectile-motion": ["speed", "angle"],
+};
+
+let errorCount = 0;
+let warningCount = 0;
+
+function error(msg) {
+  console.error(`✖ ${msg}`);
+  errorCount++;
+}
+
+function warn(msg) {
+  console.warn(`⚠ ${msg}`);
+  warningCount++;
+}
+
+function requireField(obj, key, context) {
+  if (obj[key] === undefined || obj[key] === null || obj[key] === "") {
+    error(`${context}: missing required field "${key}"`);
+    return false;
+  }
+  return true;
+}
+
+function isString(v) {
+  return typeof v === "string";
+}
+
+function validateSlider(s, i, context) {
+  const required = ["id", "label", "unit", "min", "max", "step", "value"];
+  for (const k of required) {
+    if (s[k] === undefined) {
+      error(`${context}: slider #${i} missing field "${k}"`);
+    }
+  }
+  if (isString(s.id) && s.id.trim() === "") {
+    error(`${context}: slider #${i} has empty "id"`);
+  }
+  if (typeof s.min !== "number" || typeof s.max !== "number" || s.min >= s.max) {
+    error(`${context}: slider #${i} invalid min/max`);
+  }
+  if (
+    typeof s.value === "number" &&
+    typeof s.min === "number" &&
+    typeof s.max === "number" &&
+    (s.value < s.min || s.value > s.max)
+  ) {
+    warn(
+      `${context}: slider #${i} ("${s.id}") value ${s.value} is outside [${s.min}, ${s.max}]`,
+    );
+  }
+  if (
+    s.step !== undefined &&
+    (typeof s.step !== "number" || !(s.step > 0))
+  ) {
+    warn(`${context}: slider #${i} ("${s.id}") step ${s.step} must be positive`);
+  }
+}
+
+function validateCard(card, idx, deckSlug) {
+  const ctx = `deck "${deckSlug}" card #${idx} (id="${card.id ?? "<missing>"}")`;
+
+  if (!isString(card.id) || card.id.trim() === "") {
+    error(`${ctx}: missing or empty "id"`);
+  }
+  if (!isString(card.type) || !VALID_TYPES.includes(card.type)) {
+    error(`${ctx}: invalid or missing "type" (expected one of ${VALID_TYPES.join(", ")})`);
+    return; // can't validate further without a valid type
+  }
+  if (!isString(card.title) || card.title.trim() === "") {
+    error(`${ctx}: missing or empty "title"`);
+  }
+
+  switch (card.type) {
+    case "intuition": {
+      for (const f of ["hook", "takeaway"]) {
+        if (!isString(card[f]) || card[f].trim() === "") {
+          error(`${ctx}: missing or empty "${f}"`);
+        }
+      }
+      break;
+    }
+    case "formula": {
+      if (!isString(card.equation) || card.equation.trim() === "") {
+        error(`${ctx}: missing or empty "equation"`);
+      }
+      if (!Array.isArray(card.variables) || card.variables.length === 0) {
+        error(`${ctx}: "variables" must be a non-empty array`);
+      } else {
+        card.variables.forEach((v, vi) => {
+          const vc = `${ctx} variable #${vi}`;
+          if (!isString(v.symbol) || v.symbol.trim() === "") {
+            error(`${vc}: missing or empty "symbol"`);
+          }
+          if (!isString(v.meaning) || v.meaning.trim() === "") {
+            error(`${vc}: missing or empty "meaning"`);
+          }
+        });
+      }
+      break;
+    }
+    case "interactive": {
+      if (!isString(card.variant) || !VALID_VARIANTS.includes(card.variant)) {
+        error(`${ctx}: invalid or missing "variant" (expected one of ${VALID_VARIANTS.join(", ")})`);
+      }
+      if (!Array.isArray(card.sliders) || card.sliders.length === 0) {
+        error(`${ctx}: "sliders" must be a non-empty array`);
+      } else {
+        card.sliders.forEach((s, i) => validateSlider(s, i, ctx));
+        const expectedIds = VARIANT_SLIDER_IDS[card.variant];
+        if (expectedIds) {
+          const actualIds = card.sliders.map((s) => s.id).filter(isString);
+          const missing = expectedIds.filter((id) => !actualIds.includes(id));
+          const unknown = actualIds.filter((id) => !expectedIds.includes(id));
+          if (missing.length > 0) {
+            error(
+              `${ctx}: missing slider id(s) for "${card.variant}": ${missing.join(", ")}`,
+            );
+          }
+          if (unknown.length > 0) {
+            error(
+              `${ctx}: unknown slider id(s) for "${card.variant}": ${unknown.join(", ")}`,
+            );
+          }
+        }
+      }
+      break;
+    }
+    case "quiz": {
+      if (!isString(card.question) || card.question.trim() === "") {
+        error(`${ctx}: missing or empty "question"`);
+      }
+      if (!Array.isArray(card.options) || card.options.length === 0) {
+        error(`${ctx}: "options" must be a non-empty array`);
+      } else {
+        card.options.forEach((o, i) => {
+          const qc = `${ctx} option #${i}`;
+          if (!isString(o.id) || o.id.trim() === "") {
+            error(`${qc}: missing or empty "id"`);
+          }
+          if (!isString(o.text) || o.text.trim() === "") {
+            error(`${qc}: missing or empty "text"`);
+          }
+        });
+        const correctIds = card.options.map((o) => o.id);
+        if (!isString(card.correctId) || !correctIds.includes(card.correctId)) {
+          error(`${ctx}: "correctId" "${card.correctId}" does not match any option id`);
+        }
+      }
+      if (!isString(card.explanation) || card.explanation.trim() === "") {
+        error(`${ctx}: missing or empty "explanation"`);
+      }
+      break;
+    }
+  }
+
+  // Optional media asset existence check
+  if (card.mediaUrl && String(card.mediaUrl).startsWith("/media/")) {
+    const assetPath = path.join(PUBLIC_DIR, String(card.mediaUrl).slice(1));
+    if (!fs.existsSync(assetPath)) {
+      error(`${ctx}: mediaUrl "${card.mediaUrl}" does not exist at ${assetPath}`);
+    }
+  }
+}
+
+function validateDeck(deck, file) {
+  const ctx = `deck file "${file}"`;
+  if (!deck) {
+    error(`${ctx}: failed to parse JSON`);
+    return;
+  }
+  for (const f of ["id", "slug", "title", "cards"]) {
+    requireField(deck, f, ctx);
+  }
+  for (const key of Object.keys(deck)) {
+    if (key.startsWith("_")) {
+      warn(`${ctx}: unknown top-level key "${key}" starts with "_"`);
+    }
+  }
+  if (!Array.isArray(deck.cards) || deck.cards.length === 0) {
+    error(`${ctx}: "cards" must be a non-empty array`);
+    return;
+  }
+  // slug should match filename (without .json)
+  const expectedSlug = path.basename(file, ".json");
+  if (deck.slug !== expectedSlug) {
+    warn(`${ctx}: slug "${deck.slug}" does not match filename "${expectedSlug}"`);
+  }
+  // Check for duplicate card ids
+  const seenIds = new Set();
+  deck.cards.forEach((c, i) => {
+    validateCard(c, i, deck.slug);
+    if (c.id) {
+      if (seenIds.has(c.id)) {
+        error(`${ctx}: duplicate card id "${c.id}"`);
+      }
+      seenIds.add(c.id);
+    }
+  });
+  // Warn if a deck's quiz answers cluster in one option position.
+  const quizPositions = deck.cards
+    .filter((c) => c.type === "quiz" && Array.isArray(c.options))
+    .map((c) => c.options.findIndex((o) => o.id === c.correctId))
+    .filter((i) => i >= 0);
+  if (quizPositions.length >= 3) {
+    const positionCounts = new Map();
+    for (const pos of quizPositions) {
+      positionCounts.set(pos, (positionCounts.get(pos) || 0) + 1);
+    }
+    for (const [pos, count] of positionCounts) {
+      if (count > quizPositions.length / 2) {
+        warn(
+          `${ctx}: ${count} of ${quizPositions.length} quizzes have the correct answer in position ${pos + 1}`,
+        );
+      }
+    }
+  }
+}
+
+function main() {
+  if (!fs.existsSync(DECKS_DIR)) {
+    error(`decks directory not found: ${DECKS_DIR}`);
+    process.exit(1);
+  }
+
+  const files = fs
+    .readdirSync(DECKS_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+
+  if (files.length === 0) {
+    warn(`no deck files found in ${DECKS_DIR}`);
+  }
+
+  for (const file of files) {
+    const fullPath = path.join(DECKS_DIR, file);
+    let raw;
+    try {
+      raw = fs.readFileSync(fullPath, "utf8");
+    } catch (err) {
+      error(`${file}: could not read file (${err.message})`);
+      continue;
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      error(`${file}: invalid JSON (${err.message})`);
+      continue;
+    }
+    validateDeck(parsed, file);
+  }
+
+  console.log(`\nValidated ${files.length} deck file(s).`);
+  if (errorCount === 0 && warningCount === 0) {
+    console.log("✓ All decks valid.");
+    process.exit(0);
+  }
+  console.log(
+    `\n${errorCount} error(s), ${warningCount} warning(s) found.`,
+  );
+  process.exit(1);
+}
+
+main();
+</file>
+
+<file path="src/app/deck/[slug]/page.tsx">
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { getDeck, DECK_SLUGS } from "@/lib/decks";
+import SwipeDeck from "@/components/SwipeDeck";
+
+export const generateStaticParams = () => {
+  return DECK_SLUGS.map((slug) => ({ slug }));
+};
+
+async function DeckContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const deck = getDeck(slug);
+
+  if (!deck) {
+    notFound();
+  }
+
+  return <SwipeDeck slug={deck.slug} deck={deck} />;
+}
+
+export default function DeckPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-[100dvh]" />}>
+      <DeckContent params={params} />
+    </Suspense>
+  );
+}
+</file>
+
+<file path="src/app/explore/ExploreContent.tsx">
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { DECKS, DECK_SLUGS } from "@/lib/decks";
+import {
+  getExplorePrefs,
+  saveExplorePrefs,
+  getForYouPrefs,
+  saveForYouPrefs,
+} from "@/lib/storage";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+
+export default function ExploreContent() {
+  const decks = DECK_SLUGS.map((s) => DECKS[s]!).filter(Boolean);
+
+  // ---- Mount guard: read persisted prefs only after hydration ----
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  const savedExplore = mounted ? getExplorePrefs() : { tags: [] };
+  const savedForYou = mounted ? getForYouPrefs() : { deckSlugs: [], enabled: false };
+
+  const [subject, setSubject] = useState<string | undefined>(savedExplore.subject);
+  const [gradeLevel, setGradeLevel] = useState<string | undefined>(savedExplore.gradeLevel);
+  const [tags, setTags] = useState<string[]>(savedExplore.tags);
+  const [forYouEnabled, setForYouEnabled] = useState<boolean>(savedForYou.enabled);
+  const [forYouDeckSlugs, setForYouDeckSlugs] = useState<string[]>(savedForYou.deckSlugs);
+
+  // Persist explore prefs whenever they change (after mount).
+  useEffect(() => {
+    if (!mounted) return;
+    saveExplorePrefs({ subject, gradeLevel, tags });
+  }, [mounted, subject, gradeLevel, tags]);
+
+  // Persist forYou prefs whenever they change (after mount).
+  useEffect(() => {
+    if (!mounted) return;
+    saveForYouPrefs({ deckSlugs: forYouDeckSlugs, enabled: forYouEnabled });
+  }, [mounted, forYouEnabled, forYouDeckSlugs]);
+
+  // ---- Unique filter options across all decks ----
+  const subjects = useMemo(
+    () => [...new Set(decks.map((d) => d.subject).filter(Boolean))] as string[],
+    [decks]
+  );
+  const gradeLevels = useMemo(
+    () => [...new Set(decks.map((d) => d.gradeLevel).filter(Boolean))] as string[],
+    [decks]
+  );
+  const allTags = useMemo(
+    () => [...new Set(decks.flatMap((d) => d.tags ?? []))],
+    [decks]
+  );
+
+  // ---- Filtered decks ----
+  const filteredDecks = useMemo(
+    () =>
+      decks.filter((d) => {
+        if (subject && d.subject !== subject) return false;
+        if (gradeLevel && d.gradeLevel !== gradeLevel) return false;
+        if (tags.length && !tags.some((t) => (d.tags ?? []).includes(t))) return false;
+        return true;
+      }),
+    [decks, subject, gradeLevel, tags]
+  );
+
+  // ---- "For You" mixed card sequence ----
+  const forYouDecks = useMemo(
+    () => decks.filter((d) => forYouDeckSlugs.includes(d.slug)),
+    [decks, forYouDeckSlugs]
+  );
+
+  const forYouCards = useMemo(
+    () =>
+      forYouDecks.map((d) => {
+        const card = d.cards.find((c) => c.type !== "intuition") ?? d.cards[0];
+        return { deck: d, card };
+      }),
+    [forYouDecks]
+  );
+
+  const toggleTag = useCallback((t: string) => {
+    setTags((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
+  }, []);
+
+  const toggleForYouDeck = useCallback((slug: string) => {
+    setForYouDeckSlugs((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+    );
+  }, []);
+
+  // When enabling "For You" for the first time with no decks selected,
+  // pre-select all available decks so the feed is immediately ready.
+  useEffect(() => {
+    if (!mounted) return;
+    if (forYouEnabled && forYouDeckSlugs.length === 0) {
+      const t = setTimeout(() => setForYouDeckSlugs([...DECK_SLUGS]), 0);
+      return () => clearTimeout(t);
+    }
+  }, [forYouEnabled, mounted, forYouDeckSlugs.length]);
+
+  const clearFilters = useCallback(() => {
+    setSubject(undefined);
+    setGradeLevel(undefined);
+    setTags([]);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-zinc-500 dark:text-zinc-400">
+        Preparing explore…
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-[100dvh] flex flex-col bg-zinc-50 dark:bg-black">
+      <header className="px-4 sm:px-6 pt-4 pb-2 shrink-0">
+        <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Explore</h1>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+          Browse decks by subject, grade level, or tag. Start a mixed “For You”
+          sequence across your chosen decks.
+        </p>
+      </header>
+
+      {/* Filter bar */}
+      <div className="px-4 sm:px-6 pt-2 pb-3 shrink-0 bg-zinc-50 dark:bg-black/[.4] border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-wrap gap-2">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Subject</label>
+          {subjects.map((s) => (
+            <button
+              key={s}
+              onClick={() => setSubject(s === subject ? undefined : s)}
+              className={cn(
+                "text-xs px-2 py-1 rounded border transition-colors",
+                subject === s
+                  ? "border-teal-600 bg-teal-50/60 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300"
+                  : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              )}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2 mt-2">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Grade</label>
+          {gradeLevels.map((g) => (
+            <button
+              key={g}
+              onClick={() => setGradeLevel(g === gradeLevel ? undefined : g)}
+              className={cn(
+                "text-xs px-2 py-1 rounded border transition-colors",
+                gradeLevel === g
+                  ? "border-teal-600 bg-teal-50/60 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300"
+                  : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              )}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2 mt-2">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Tags</label>
+          {allTags.map((t) => (
+            <button
+              key={t}
+              onClick={() => toggleTag(t)}
+              className={cn(
+                "text-xs px-2 py-1 rounded border transition-colors",
+                tags.includes(t)
+                  ? "border-teal-600 bg-teal-50/60 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300"
+                  : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              )}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        { (subject || gradeLevel || tags.length) && (
+          <button
+            key="clear"
+            onClick={clearFilters}
+            className="mt-2 text-xs text-teal-600 dark:text-teal-400 underline underline-offset-4"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      <main className="flex-1 px-4 sm:px-6 py-4">
+        {/* For You feed */}
+        {forYouEnabled && forYouCards.length > 0 && (
+          <section className="mb-8">
+            <h2 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3">
+              For You
+            </h2>
+            <div className="space-y-3">
+              {forYouCards.map(({ deck, card }) => (
+                <div
+                  key={card.id}
+                  className="flex items-start gap-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3"
+                >
+                  <div className="flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-600 dark:text-teal-400 text-xs font-semibold">
+                    ❯
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                      {deck.title}
+                    </div>
+                    <div className="text-sm text-zinc-900 dark:text-zinc-100">{card.title}</div>
+                    <div className="text-[0.7rem] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      {card.type}
+                    </div>
+                  </div>
+                  <Link
+                    href={`/deck/${deck.slug}`}
+                    className="text-xs text-teal-600 dark:text-teal-400 font-medium mt-0.5"
+                  >
+                    Open deck →
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <Link
+              href="/for-you"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-teal-600 bg-teal-50/60 text-teal-700 font-medium text-sm hover:bg-teal-100 dark:bg-teal-900/30 dark:text-teal-300 dark:hover:bg-teal-900/40 transition-colors"
+            >
+              → Start For You Swipe Feed
+            </Link>
+          </section>
+        )}
+
+        {/* Filtered deck list */}
+        <section>
+          <h2 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3">
+            Decks ({filteredDecks.length})
+          </h2>
+          <div className="space-y-2">
+            {filteredDecks.length === 0 ? (
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 text-center py-4">
+                No decks match your filters.
+              </p>
+            ) : (
+              filteredDecks.map((d) => (
+                <div
+                  key={d.slug}
+                  className="flex items-start gap-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3"
+                >
+                  <div className="flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-600 dark:text-teal-400 text-xs font-semibold">
+                    📚
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <Link href={`/deck/${d.slug}`} className="block">
+                      <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        {d.title}
+                      </div>
+                    </Link>
+                    <div className="text-[0.7rem] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      {d.subject} · {d.gradeLevel}
+                    </div>
+                    <div className="text-[0.7rem] text-zinc-400 dark:text-zinc-500 mt-0.5">
+                      {d.description}
+                    </div>
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {(d.tags ?? []).map((t) => (
+                        <span
+                          key={t}
+                          className="text-[0.65rem] px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400"
+                        >
+                          #{t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </main>
+
+      {/* For You toggle + deck picker (bottom, always visible when not in For You mode or as control)} */}
+      <div className="px-4 sm:px-6 pt-3 pb-4 shrink-0 bg-zinc-50 dark:bg-black/[.4] border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-start gap-3">
+          <label className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={forYouEnabled}
+              onChange={() => setForYouEnabled(!forYouEnabled)}
+              className="accent-teal-600"
+            />
+            For You mode — mixed cards across chosen decks
+          </label>
+        </div>
+        {forYouEnabled && (
+          <div className="mt-3">
+            <Link
+              href="/for-you"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-teal-600 bg-teal-50/60 text-teal-700 font-medium text-sm hover:bg-teal-100 dark:bg-teal-900/30 dark:text-teal-300 dark:hover:bg-teal-900/40 transition-colors"
+            >
+              → Start For You Swipe Feed
+            </Link>
+          </div>
+        )}
+        {forYouEnabled && forYouDecks.length > 0 && (
+          <div className="mt-2">
+            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
+              Decks in sequence
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {DECK_SLUGS.map((s) => {
+                const d = DECKS[s]!;
+                const included = forYouDeckSlugs.includes(s);
+                return (
+                  <button
+                    key={s}
+                    onClick={() => toggleForYouDeck(s)}
+                    className={cn(
+                      "text-xs px-2 py-1 rounded border transition-colors",
+                      included
+                        ? "border-teal-600 bg-teal-50/60 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300"
+                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    )}
+                  >
+                    {d.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/explore/page.tsx">
+import { Suspense } from "react";
+import ExploreContent from "./ExploreContent";
+
+export default function ExplorePage() {
+  return (
+    <Suspense fallback={<div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-zinc-500 dark:text-zinc-400">Loading explore…</div>}>
+      <ExploreContent />
+    </Suspense>
+  );
+}
+</file>
+
+<file path="src/app/for-you/page.tsx">
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { DECKS, DECK_SLUGS } from "@/lib/decks";
+import { getForYouPrefs } from "@/lib/storage";
+import SwipeDeck from "@/components/SwipeDeck";
+import type { Deck, Card } from "@/lib/types";
+
+const FOR_YOU_DECK: Deck = {
+  id: "for-you",
+  slug: "for-you",
+  title: "For You",
+  shortLabel: "Watch the Short",
+  cards: [],
+};
+
+/**
+ * Deterministically interleave cards from multiple decks so topics alternate.
+ * Round-robins across decks: card 0 from deck 0, card 0 from deck 1, etc.
+ */
+function interleaveCards(decks: { deck: { slug: string; title: string }; cards: Card[] }[]) {
+  const maxLen = Math.max(...decks.map((d) => d.cards.length));
+  const mixed: Card[] = [];
+  for (let i = 0; i < maxLen; i++) {
+    for (const d of decks) {
+      if (i < d.cards.length) {
+        mixed.push(d.cards[i]);
+      }
+    }
+  }
+  return mixed;
+}
+
+export default function ForYouPage() {
+  // ---- Mount guard: read persisted prefs only after hydration ----
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  const savedForYou = useMemo(
+    () => (mounted ? getForYouPrefs() : { deckSlugs: [], enabled: false }),
+    [mounted]
+  );
+
+  const deckEntries = useMemo(() => {
+    const sel = savedForYou.deckSlugs.length > 0 ? savedForYou.deckSlugs : [...DECK_SLUGS];
+    return DECK_SLUGS
+      .filter((s) => sel.includes(s))
+      .map((s) => {
+        const d = DECKS[s]!;
+        return { deck: { slug: d.slug, title: d.title }, cards: d.cards };
+      });
+  }, [savedForYou.deckSlugs]);
+
+  const mixedCards = useMemo(() => interleaveCards(deckEntries), [deckEntries]);
+
+  const virtualDeck: Deck = {
+    ...FOR_YOU_DECK,
+    cards: mixedCards,
+  };
+
+  if (!mounted) {
+    return (
+      <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-zinc-500 dark:text-zinc-400">
+        Preparing For You feed…
+      </div>
+    );
+  }
+
+  if (mixedCards.length === 0) {
+    return (
+      <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-zinc-900 dark:text-zinc-100">
+        <h2 className="text-xl font-bold mb-2">No cards in your For You feed</h2>
+        <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+          Select at least one deck on the{" "}
+          <a
+            href="/explore"
+            className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+          >
+            Explore
+          </a>{" "}
+          page to build your swipe feed.
+        </p>
+        <a
+          href="/explore"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-indigo-600 bg-indigo-50/60 text-indigo-700 font-medium hover:bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 dark:hover:bg-indigo-900/40 transition-colors"
+        >
+          Browse decks →
+        </a>
+      </div>
+    );
+  }
+
+  return <SwipeDeck slug="for-you" deck={virtualDeck} ephemeral />;
+}
+</file>
+
+<file path="src/app/offline/page.tsx">
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Offline — Math in Motion",
+};
+
+export default function OfflinePage() {
+  return (
+    <main className="min-h-[100dvh] flex flex-col items-center justify-center bg-zinc-50 dark:bg-black px-6 py-10 text-center text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-center justify-center w-14 h-14 rounded-full bg-amber-100 dark:bg-amber-900 text-2xl mb-4">
+        📡
+      </div>
+      <h1 className="text-2xl font-bold tracking-tight">You&apos;re offline</h1>
+      <p className="mt-2 max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        This page isn&apos;t available offline yet. Open Explore or a deck
+        you&apos;ve already visited to keep learning.
+      </p>
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <Link
+          href="/explore"
+          className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-teal-600 bg-teal-50/60 text-teal-700 font-medium text-sm hover:bg-teal-100 dark:bg-teal-900/30 dark:text-teal-300"
+        >
+          Explore decks
+        </Link>
+        <Link
+          href="/"
+          className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-medium text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800"
+        >
+          Start a lesson
+        </Link>
+      </div>
+    </main>
+  );
+}
+</file>
+
+<file path="src/app/icon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#fbbf24" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" rx="160" fill="#0b1320" />
+  <circle cx="400" cy="410" r="230" fill="url(#coreGlow)" />
+
+  <!-- top and left loops -->
+  <path
+    d="M404 290 C374 248 376 182 404 165 C432 182 434 248 404 290 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M232 452 C205 432 168 432 160 452 C168 472 205 472 232 452 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- four-point star body -->
+  <path
+    d="M404 290 Q359 396 232 452 Q350 494 400 635 Q453 494 578 452 Q446 396 404 290 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- right loop leading into the amber particle -->
+  <path
+    d="M578 452 C596 440 618 438 634 450 C618 464 596 464 578 452 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- glowing amber particle -->
+  <circle cx="634" cy="450" r="62" fill="url(#amberGlow)" />
+  <circle cx="634" cy="450" r="27" fill="#fbbf24" />
+  <circle cx="634" cy="450" r="9" fill="#fff7d6" />
+</svg>
+</file>
+
+<file path="src/components/CardShell.tsx">
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+
+interface CardShellProps {
+  /** All rendered card slides (one per card in the deck). */
+  children: React.ReactNode;
+  /** Current card index (0-based). */
+  index: number;
+  /** Total number of cards. */
+  total: number;
+  /** Completion percent (0-100). */
+  progress: number;
+  /** Optional short-link label + url (deck-level). */
+  shortLabel?: string;
+  shortUrl?: string;
+  /** Navigation handlers. */
+  onPrev: () => void;
+  onNext: () => void;
+  /** Jump to a specific index. */
+  onJump: (index: number) => void;
+  /** Called when "Done" is tapped on the final card. */
+  onDone?: () => void;
+  /** Maximum card index the user may advance to (inclusive). Defaults to total - 1. */
+  maxAllowedIndex?: number;
+  /** True when the current card is an unanswered quiz. */
+  isCurrentCardBlocked?: boolean;
+  /** Called when "Reset" is tapped to reset deck progress. */
+  onReset?: () => void;
+}
+
+export default function CardShell({
+  children,
+  index,
+  total,
+  progress,
+  shortLabel,
+  shortUrl,
+  onPrev,
+  onNext,
+  onJump,
+  onDone,
+  maxAllowedIndex = total - 1,
+  isCurrentCardBlocked,
+  onReset,
+}: CardShellProps) {
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
+  const cardNumber = index + 1;
+  const maxAllowedIndexProp = maxAllowedIndex ?? total - 1;
+  const isBlocked =
+    Boolean(isCurrentCardBlocked) ||
+    (index >= maxAllowedIndexProp && maxAllowedIndexProp < total - 1);
+  const viewportRef = useRef<HTMLElement>(null);
+  const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const touchRef = useRef<{
+    startX: number;
+    startY: number;
+    startTime: number;
+    startedAtTop: boolean;
+    startedAtBottom: boolean;
+  } | null>(null);
+  const wheelAccumRef = useRef(0);
+  const wheelLockedRef = useRef(false);
+  const wheelResetTimerRef = useRef<number | null>(null);
+  const wheelLockTimerRef = useRef<number | null>(null);
+
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setReduceMotion(
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      );
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Reset the active slide's internal scroll when it becomes active.
+  useEffect(() => {
+    const slide = slideRefs.current[index];
+    if (slide) slide.scrollTop = 0;
+  }, [index]);
+
+  // Clean up wheel timers on unmount.
+  useEffect(() => {
+    return () => {
+      if (wheelResetTimerRef.current !== null) {
+        window.clearTimeout(wheelResetTimerRef.current);
+      }
+      if (wheelLockTimerRef.current !== null) {
+        window.clearTimeout(wheelLockTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Touch swipe paging on the viewport element.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const onTouchStart = (e: TouchEvent) => {
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        target.closest("input, select, textarea, [data-no-swipe]")
+      ) {
+        touchRef.current = null;
+        return;
+      }
+      const touch = e.touches[0];
+      if (!touch) return;
+      const slide = slideRefs.current[index];
+      const scrollTop = slide?.scrollTop ?? 0;
+      const clientHeight = slide?.clientHeight ?? 0;
+      const scrollHeight = slide?.scrollHeight ?? 0;
+      touchRef.current = {
+        startX: touch.clientX,
+        startY: touch.clientY,
+        startTime: Date.now(),
+        startedAtTop: scrollTop <= 2,
+        startedAtBottom: scrollTop + clientHeight >= scrollHeight - 2,
+      };
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      const start = touchRef.current;
+      touchRef.current = null;
+      if (!start) return;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const dy = start.startY - touch.clientY;
+      const dx = start.startX - touch.clientX;
+      if (Math.abs(dx) > Math.abs(dy)) return;
+      const dt = Math.max(1, Date.now() - start.startTime);
+      const absDy = Math.abs(dy);
+      if (absDy < 20) return;
+      if (absDy < 50 && absDy / dt < 0.5) return;
+      const slide = slideRefs.current[index];
+      if (!slide) return;
+      if (dy > 0) {
+        const atBottomNow =
+          slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 2;
+        if (!start.startedAtBottom || !atBottomNow) return;
+        if (index >= maxAllowedIndexProp) return;
+        onNext();
+      } else if (dy < 0) {
+        const atTopNow = slide.scrollTop <= 2;
+        if (!start.startedAtTop || !atTopNow) return;
+        if (index <= 0) return;
+        onPrev();
+      }
+    };
+
+    const onTouchCancel = () => {
+      touchRef.current = null;
+    };
+
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+    viewport.addEventListener("touchcancel", onTouchCancel, { passive: true });
+    return () => {
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchCancel);
+      touchRef.current = null;
+    };
+  }, [index, maxAllowedIndexProp, onNext, onPrev]);
+
+  // Mouse wheel / trackpad paging on the viewport element.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const lockWheel = () => {
+      wheelLockedRef.current = true;
+      if (wheelLockTimerRef.current !== null) {
+        window.clearTimeout(wheelLockTimerRef.current);
+      }
+      wheelLockTimerRef.current = window.setTimeout(() => {
+        wheelLockedRef.current = false;
+        wheelLockTimerRef.current = null;
+        wheelAccumRef.current = 0;
+      }, 500);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        target.closest("input, select, textarea, [data-no-swipe]")
+      ) {
+        return;
+      }
+      if (wheelResetTimerRef.current !== null) {
+        window.clearTimeout(wheelResetTimerRef.current);
+      }
+      wheelResetTimerRef.current = window.setTimeout(() => {
+        wheelAccumRef.current = 0;
+        wheelResetTimerRef.current = null;
+      }, 150);
+      if (wheelLockedRef.current) {
+        wheelAccumRef.current = 0;
+        return;
+      }
+      if (e.deltaY === 0) return;
+      wheelAccumRef.current += e.deltaY;
+      if (Math.abs(wheelAccumRef.current) < 40) return;
+      const direction = wheelAccumRef.current > 0 ? 1 : -1;
+      wheelAccumRef.current = 0;
+      const slide = slideRefs.current[index];
+      if (!slide) return;
+      if (direction > 0) {
+        if (slide.scrollTop + slide.clientHeight < slide.scrollHeight - 2) {
+          return;
+        }
+        if (index >= maxAllowedIndexProp) return;
+        lockWheel();
+        onNext();
+      } else {
+        if (slide.scrollTop > 2) return;
+        if (index <= 0) return;
+        lockWheel();
+        onPrev();
+      }
+    };
+
+    viewport.addEventListener("wheel", onWheel, { passive: true });
+    return () => viewport.removeEventListener("wheel", onWheel);
+  }, [index, maxAllowedIndexProp, onNext, onPrev]);
+
+  // Keyboard paging.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        target.closest("input, select, textarea")
+      ) {
+        return;
+      }
+      if (
+        target instanceof Element &&
+        target.closest("button, a") &&
+        (e.key === " " || e.code === "Space" || e.key === "Enter")
+      ) {
+        return;
+      }
+      const nextKey =
+        e.key === "ArrowDown" ||
+        e.key === "PageDown" ||
+        e.key === " " ||
+        e.code === "Space";
+      const prevKey = e.key === "ArrowUp" || e.key === "PageUp";
+      if (!nextKey && !prevKey) return;
+      e.preventDefault();
+      if (nextKey) onNext();
+      else onPrev();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onNext, onPrev]);
+
+  return (
+    <section className="flex flex-col h-full w-full relative">
+      {/* Top bar: progress + counter + short link */}
+      <div className="flex flex-col w-full px-4 sm:px-6 pt-3 pb-2 shrink-0">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            onClick={onPrev}
+            disabled={isFirst}
+            suppressHydrationWarning
+            aria-label="Previous card"
+            className={cn(
+              "touch-manipulation inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 disabled:opacity-40 disabled:pointer-events-none transition-colors",
+              isFirst && "ml-2"
+            )}
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div className="flex-1 flex flex-col items-center gap-1">
+            <div className="text-[0.75rem] font-medium text-zinc-400 dark:text-zinc-500 tracking-wider uppercase">
+              Card {cardNumber} of {total}
+            </div>
+            <div className="w-full h-1 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-teal-600 dark:bg-teal-400 transition-all duration-300"
+                style={{ width: `${Math.min(100, progress)}%` }}
+              />
+            </div>
+            <div className="text-[0.65rem] font-semibold text-zinc-500 dark:text-zinc-400">
+              {progress}% complete
+            </div>
+          </div>
+
+          {shortUrl && shortLabel ? (
+            <div className="flex items-center gap-2">
+              <Link
+                href="/explore"
+                className="text-[0.7rem] text-teal-600 dark:text-teal-400 font-medium underline underline-offset-4 hover:text-teal-500 dark:hover:text-teal-300"
+                aria-label="Browse all decks"
+              >
+                Explore
+              </Link>
+              {onReset && (
+                <button
+                  onClick={onReset}
+                  className={cn(
+                    "touch-manipulation inline-flex items-center justify-center px-2.5 h-8 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                  )}
+                >
+                  Reset
+                </button>
+              )}
+              <a
+                href={shortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={shortLabel}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.22l-3.024-4.25H5.216l4.992-8.03H4.416L.8 20.25h3.271l6.364-10.234 6.363 10.234h3.271l7.627-18h-3.308z" />
+                </svg>
+              </a>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                href="/explore"
+                className="text-[0.7rem] text-teal-600 dark:text-teal-400 font-medium underline underline-offset-4 hover:text-teal-500 dark:hover:text-teal-300"
+                aria-label="Browse all decks"
+              >
+                Explore
+              </Link>
+              {onReset && (
+                <button
+                  onClick={onReset}
+                  className={cn(
+                    "touch-manipulation inline-flex items-center justify-center px-2.5 h-8 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                  )}
+                >
+                  Reset
+                </button>
+              )}
+              <button
+                onClick={isLast ? onDone : onNext}
+                disabled={isBlocked}
+                aria-label={isBlocked ? "Answer to continue" : isLast ? "Finish" : "Next card"}
+                className={cn(
+                  "touch-manipulation inline-flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 disabled:opacity-40 disabled:pointer-events-none transition-colors",
+                  isBlocked
+                    ? "border-zinc-200 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 pointer-events-none"
+                    : isLast
+                      ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-500 dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
+                      : "border-teal-600 dark:border-teal-400 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/[.2]"
+                )}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Card body: deterministic paging driven by the active index. Each slide
+          is viewport-height and scrolls internally when its content is taller. */}
+      <main
+        ref={viewportRef}
+        className="relative flex-1 min-h-0 w-full overflow-hidden"
+      >
+        <div
+          className="h-full w-full will-change-transform"
+          style={{
+            transform: `translate3d(0, ${-index * 100}%, 0)`,
+            transition: reduceMotion
+              ? "none"
+              : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          {React.Children.toArray(children)
+            .slice(0, maxAllowedIndex + 1)
+            .map((child, i) => (
+              <div
+                key={`slide-${i}`}
+                ref={(el) => {
+                  slideRefs.current[i] = el;
+                }}
+                className="h-full w-full overflow-y-auto overscroll-contain no-scrollbar"
+                data-slide
+                aria-hidden={i !== index}
+                inert={i !== index}
+              >
+                <div className="max-w-xl mx-auto w-full py-4 sm:py-5 px-4 sm:px-6">{child}</div>
+              </div>
+            ))}
+        </div>
+      </main>
+
+      {/* Bottom quick nav (always accessible on mobile) */}
+      <div className="flex items-center justify-between w-full px-4 sm:px-6 pt-3 pb-2 border-t border-zinc-100 dark:border-zinc-800 bg-white/80 dark:bg-black/[.4] backdrop-blur shrink-0">
+        <button
+          onClick={onPrev}
+          disabled={isFirst}
+          suppressHydrationWarning
+          className={cn(
+            "touch-manipulation text-sm font-medium px-3 py-1.5 rounded-full border transition-colors",
+            isFirst
+              ? "border-zinc-200 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 pointer-events-none"
+              : "border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/[.2]"
+          )}
+        >
+          {isFirst ? "Start" : "Prev"}
+        </button>
+        <button
+          onClick={isLast ? onDone : onNext}
+          disabled={isBlocked}
+          className={cn(
+            "touch-manipulation text-sm font-medium px-3 py-1.5 rounded-full border transition-colors",
+            isBlocked
+              ? "border-zinc-200 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 pointer-events-none"
+              : isLast
+                ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-500 dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
+                : "border-teal-600 dark:border-teal-400 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/[.2]"
+          )}
+        >
+          {isBlocked ? "Answer to continue" : isLast ? "Done" : "Next"}
+        </button>
+      </div>
+
+      {/* Jump dots */}
+      <div className="flex w-full justify-center gap-1 px-4 sm:px-6 pt-1 pb-4 shrink-0">
+        {Array.from({ length: total }).map((_, i) => (
+          <button
+            key={i}
+            onClick={() => onJump(i)}
+            disabled={i > maxAllowedIndexProp}
+            aria-label={`Go to card ${i + 1}`}
+            className={cn(
+              "w-2 h-2 rounded-full transition-colors",
+              i > maxAllowedIndexProp
+                ? "bg-zinc-200 dark:bg-zinc-800 dark:border-zinc-800 text-zinc-400 dark:text-zinc-500 pointer-events-none"
+                : i === index
+                  ? "bg-teal-600 dark:bg-teal-400"
+                  : "bg-zinc-300 dark:bg-zinc-700"
+            )}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/components/FormulaCard.tsx">
+"use client";
+
+import katex from "katex";
+import type { FormulaCard } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import ManimMedia from "@/components/ManimMedia";
+
+interface FormulaCardProps {
+  card: FormulaCard;
+}
+
+export default function FormulaCard({ card }: FormulaCardProps) {
+  const html = katex.renderToString(card.equation, {
+    displayMode: true,
+    throwOnError: false,
+  });
+
+  return (
+    <div className="max-w-xl mx-auto w-full flex flex-col gap-4 text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-start gap-3">
+        <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 text-sm font-semibold">
+          ∑
+        </div>
+        <div className="flex-1">
+          <h2 className="text-xl font-bold tracking-tight">{card.title}</h2>
+        </div>
+      </div>
+
+      {/* Equation: block math in a horizontally-scrollable container so narrow
+          mobile screens never overflow the page. Rendered server-side via
+          katex.renderToString so there is no hydration mismatch. */}
+      <div className="mt-2 overflow-x-auto rounded-lg border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3">
+        <div
+          className={cn("text-sm sm:text-base sm:leading-7 max-w-full katex")}
+          dangerouslySetInnerHTML={{ __html: html }}
+        ></div>
+      </div>
+
+      <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
+          Variables
+        </h3>
+        <div className="grid gap-1.5 text-sm">
+          {card.variables.map((v) => {
+            const symbolHtml = katex.renderToString(v.symbol, {
+              displayMode: false,
+              throwOnError: false,
+            }) || v.symbol;
+            return (
+              <div key={v.symbol} className="flex items-baseline gap-2">
+                <span
+                  className="font-mono text-indigo-600 dark:text-indigo-400 text-xs"
+                  dangerouslySetInnerHTML={{ __html: symbolHtml }}
+                ></span>
+                <span className="text-zinc-600 dark:text-zinc-400">{v.meaning}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {card.mediaUrl && (
+        <div className="mt-4">
+          <ManimMedia
+            mediaUrl={card.mediaUrl}
+            mediaType={card.mediaType}
+            mediaAlt={card.mediaAlt}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/InteractivePlotCard.tsx">
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { InteractiveCard, InteractiveSlider } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import ManimMedia from "@/components/ManimMedia";
+
+const PLOT_WIDTH = 340;
+const PLOT_HEIGHT = 200;
+const CENTER_Y = PLOT_HEIGHT / 2;
+
+interface InteractivePlotCardProps {
+  card: InteractiveCard;
+}
+
+function stopPropagation(e: React.TouchEvent | React.MouseEvent) {
+  e.stopPropagation();
+}
+
+/* ------------------------------------------------------------------ */
+/* Slider defaults per variant (used only if the card omits sliders)  */
+/* ------------------------------------------------------------------ */
+
+const VARIANT_SLIDERS: Record<string, InteractiveSlider[]> = {
+  "sine-wave": [
+    { id: "amp", label: "Amplitude", unit: "A", min: 0.2, max: 2.0, step: 0.1, value: 1.0 },
+    { id: "freq", label: "Frequency", unit: "f (Hz)", min: 0.5, max: 4.0, step: 0.1, value: 1.0 },
+  ],
+  "vector-addition": [
+    { id: "aMag", label: "Vector A mag", unit: "units", min: 1, max: 5, step: 0.5, value: 3 },
+    { id: "aAng", label: "Vector A angle", unit: "°", min: 0, max: 90, step: 5, value: 30 },
+    { id: "bMag", label: "Vector B mag", unit: "units", min: 1, max: 5, step: 0.5, value: 2 },
+    { id: "bAng", label: "Vector B angle", unit: "°", min: 0, max: 90, step: 5, value: 60 },
+  ],
+  "projectile-motion": [
+    { id: "speed", label: "Launch speed", unit: "m/s", min: 5, max: 30, step: 1, value: 15 },
+    { id: "angle", label: "Launch angle", unit: "°", min: 0, max: 90, step: 5, value: 45 },
+  ],
+  "airfoil-flow": [
+    { id: "aoa", label: "Angle of attack", unit: "°", min: -5, max: 15, step: 1, value: 8 },
+    { id: "thickness", label: "Thickness", unit: "%", min: 6, max: 20, step: 1, value: 12 },
+    { id: "camber", label: "Camber", unit: "%", min: 0, max: 8, step: 1, value: 2 },
+  ],
+};
+
+function resolveSliders(card: InteractiveCard): InteractiveSlider[] {
+  if (card.sliders && card.sliders.length) return card.sliders;
+  return VARIANT_SLIDERS[card.variant] ?? VARIANT_SLIDERS["sine-wave"];
+}
+
+/** Read a slider's live value from state, falling back to its configured default. */
+function sliderValue(
+  values: Record<string, number>,
+  sliders: InteractiveSlider[],
+  id: string,
+  def: number,
+) {
+  if (id in values) return values[id];
+  const s = sliders.find((s) => s.id === id);
+  return s !== undefined ? s.value : def;
+}
+
+/* ------------------------------------------------------------------ */
+/* Math helpers                                                       */
+/* ------------------------------------------------------------------ */
+
+const degToRad = (d: number) => (d * Math.PI) / 180;
+const G = 9.81; // m/s^2
+
+/* ------------------------------------------------------------------ */
+/* Variant renderers (read live values from `values` state)           */
+/* ------------------------------------------------------------------ */
+
+function renderSineWave(values: Record<string, number>, sliders: InteractiveSlider[]) {
+  const amp = sliderValue(values, sliders, "amp", 1);
+  const freq = sliderValue(values, sliders, "freq", 1);
+  const count = 200;
+  const pts: string[] = [];
+  for (let i = 0; i <= count; i++) {
+    const x = (i / count) * 2;
+    const y = CENTER_Y - amp * 40 * Math.sin(2 * Math.PI * freq * x);
+    const px = (x / 2) * PLOT_WIDTH;
+    pts.push(`${px.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return (
+    <>
+      <line
+        x1={0}
+        y1={CENTER_Y}
+        x2={PLOT_WIDTH}
+        y2={CENTER_Y}
+        className="stroke-zinc-300 dark:stroke-zinc-800"
+        strokeWidth={1}
+      />
+      <polyline
+        fill="none"
+        className="stroke-teal-600 dark:stroke-teal-400"
+        strokeWidth={2.5}
+        points={pts.join(" ")}
+      />
+      {[0, 1, 2].map((t) => (
+        <g key={t}>
+          <line
+            x1={(t / 2) * PLOT_WIDTH}
+            y1={CENTER_Y - 6}
+            x2={(t / 2) * PLOT_WIDTH}
+            y2={CENTER_Y}
+            className="stroke-zinc-400"
+            strokeWidth={1}
+          />
+          <text
+            x={(t / 2) * PLOT_WIDTH}
+            y={PLOT_HEIGHT - 8}
+            fontSize={10}
+            className="fill-zinc-500 dark:fill-zinc-400"
+            textAnchor="middle"
+          >
+            {t}s
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+const readoutSineWave = (
+  values: Record<string, number>,
+  sliders: InteractiveSlider[],
+) => {
+  const amp = sliderValue(values, sliders, "amp", 1);
+  const freq = sliderValue(values, sliders, "freq", 1);
+  return (
+    <>
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400">
+        Amplitude:
+      </span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        {amp.toFixed(2)} A
+      </span>{" "}
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400 mx-1">|</span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        {freq.toFixed(2)} Hz
+      </span>
+    </>
+  );
+};
+
+function renderVectorAddition(values: Record<string, number>, sliders: InteractiveSlider[]) {
+  const aMag = sliderValue(values, sliders, "aMag", 3);
+  const aAng = degToRad(sliderValue(values, sliders, "aAng", 30));
+  const bMag = sliderValue(values, sliders, "bMag", 2);
+  const bAng = degToRad(sliderValue(values, sliders, "bAng", 60));
+  const scale = 38;
+
+  const ox = 70;
+  const oy = PLOT_HEIGHT - 40;
+  const ax = ox + aMag * scale * Math.cos(aAng);
+  const ay = oy - aMag * scale * Math.sin(aAng);
+  const bx = ax + bMag * scale * Math.cos(bAng);
+  const by = ay - bMag * scale * Math.sin(bAng);
+
+  const rx = bx;
+  const ry = by;
+
+  return (
+    <>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0,0 7,3.5 0,7" fill="#94a3b8" />
+        </marker>
+      </defs>
+      {/* axes */}
+      <line x1={40} y1={oy} x2={PLOT_WIDTH - 10} y2={oy} className="stroke-zinc-300 dark:stroke-zinc-800" strokeWidth={1} />
+      <line x1={ox} y1={PLOT_HEIGHT - 10} x2={ox} y2={40} className="stroke-zinc-300 dark:stroke-zinc-800" strokeWidth={1} />
+      {/* resultant */}
+      <line
+        x1={ox}
+        y1={oy}
+        x2={rx}
+        y2={ry}
+        className="stroke-emerald-500 dark:stroke-emerald-400"
+        strokeWidth={3}
+        markerEnd="url(#arrow)"
+      />
+      {/* vector A */}
+      <line
+        x1={ox}
+        y1={oy}
+        x2={ax}
+        y2={ay}
+        className="stroke-blue-500 dark:stroke-blue-400"
+        strokeWidth={2.5}
+        markerEnd="url(#arrow)"
+      />
+      {/* vector B */}
+      <line
+        x1={ax}
+        y1={ay}
+        x2={bx}
+        y2={by}
+        className="stroke-rose-500 dark:stroke-rose-400"
+        strokeWidth={2.5}
+        markerEnd="url(#arrow)"
+      />
+      {/* labels */}
+      <text x={ox - 10} y={oy + 16} fontSize={10} className="fill-zinc-500 dark:fill-zinc-400" textAnchor="end">
+        O
+      </text>
+      <text x={ax} y={ay - 6} fontSize={10} className="fill-blue-600 dark:fill-blue-400 text-center">
+        A
+      </text>
+      <text x={bx} y={by - 6} fontSize={10} className="fill-rose-600 dark:fill-rose-400 text-center">
+        B
+      </text>
+      <text x={rx} y={ry - 14} fontSize={10} className="fill-emerald-600 dark:fill-emerald-400 text-center font-semibold">
+        R
+      </text>
+    </>
+  );
+}
+
+const readoutVectorAddition = (
+  values: Record<string, number>,
+  sliders: InteractiveSlider[],
+) => {
+  const aMag = sliderValue(values, sliders, "aMag", 3);
+  const aAng = degToRad(sliderValue(values, sliders, "aAng", 30));
+  const bMag = sliderValue(values, sliders, "bMag", 2);
+  const bAng = degToRad(sliderValue(values, sliders, "bAng", 60));
+
+  const rx = aMag * Math.cos(aAng) + bMag * Math.cos(bAng);
+  const ry = aMag * Math.sin(aAng) + bMag * Math.sin(bAng);
+  const mag = Math.hypot(rx, ry).toFixed(2);
+  const angle = (Math.atan2(ry, rx) * 180 / Math.PI).toFixed(1);
+
+  return (
+    <>
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400">
+        Resultant ≈
+      </span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        {mag} units @ {angle}°
+      </span>
+    </>
+  );
+};
+
+function renderProjectileMotion(values: Record<string, number>, sliders: InteractiveSlider[]) {
+  const v = sliderValue(values, sliders, "speed", 15);
+  const theta = degToRad(sliderValue(values, sliders, "angle", 45));
+  const vx = v * Math.cos(theta);
+  const vy = v * Math.sin(theta);
+  const tFlight = (2 * vy) / G;
+  const range = vx * tFlight;
+  const apexT = vy / G;
+  const apexH = vy * apexT - 0.5 * G * apexT * apexT;
+
+  const scaleX = 3.2; // px per m
+  const scaleY = 3.2;
+  const ox = 50;
+  const oy = PLOT_HEIGHT - 30;
+
+  const count = 120;
+  const pts: string[] = [];
+  for (let i = 0; i <= count; i++) {
+    const t = (i / count) * tFlight;
+    const x = ox + vx * t * scaleX;
+    const y = oy - (vy * t - 0.5 * G * t * t) * scaleY;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+
+  const rangeX = ox + range * scaleX;
+  const apexX = ox + vx * apexT * scaleX;
+  const apexY = oy - apexH * scaleY;
+
+  return (
+    <>
+      <defs>
+        <marker id="pArrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0,0 7,3.5 0,7" fill="#94a3b8" />
+        </marker>
+      </defs>
+      <line x1={40} y1={oy} x2={PLOT_WIDTH - 10} y2={oy} className="stroke-zinc-300 dark:stroke-zinc-800" strokeWidth={1} />
+      <polyline
+        fill="none"
+        className="stroke-teal-600 dark:stroke-teal-400"
+        strokeWidth={2}
+        points={pts.join(" ")}
+      />
+      {/* launch velocity vector */}
+      <line
+        x1={ox}
+        y1={oy}
+        x2={ox + vx * 12}
+        y2={oy - vy * 12}
+        className="stroke-teal-600 dark:stroke-teal-400"
+        strokeWidth={2}
+        markerEnd="url(#pArrow)"
+        opacity={0.6}
+      />
+      {/* range marker */}
+      <line x1={rangeX} y1={oy - 6} x2={rangeX} y2={oy + 6} className="stroke-emerald-500 dark:stroke-emerald-400" strokeWidth={2} />
+      <text x={rangeX} y={oy + 20} fontSize={10} className="fill-emerald-600 dark:fill-emerald-400 text-center">
+        R
+      </text>
+      {/* apex marker */}
+      <circle cx={apexX} cy={apexY} r={4} fill="#f59e0b" />
+      <text x={apexX} y={apexY - 8} fontSize={9} className="fill-amber-600 dark:fill-amber-400 text-center font-semibold">
+        A
+      </text>
+      <text x={40} y={oy + 18} fontSize={10} className="fill-zinc-500 dark:fill-zinc-400">
+        0 m
+      </text>
+    </>
+  );
+}
+
+const readoutProjectile = (
+  values: Record<string, number>,
+  sliders: InteractiveSlider[],
+) => {
+  const v = sliderValue(values, sliders, "speed", 15);
+  const theta = degToRad(sliderValue(values, sliders, "angle", 45));
+  const vy = v * Math.sin(theta);
+  const tFlight = (2 * vy) / G;
+  const range = (v * Math.cos(theta)) * tFlight;
+  const apexH = (vy * vy) / (2 * G);
+  return (
+    <>
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400">
+        Range:
+      </span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        {range.toFixed(1)} m
+      </span>{" "}
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400 mx-1">|</span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        {apexH.toFixed(1)} m
+      </span>
+    </>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Joukowski airfoil + RK2 particle tracer (ported from reference)     */
+/* ------------------------------------------------------------------ */
+
+type Complex = [number, number];
+
+const AF_W = 680;
+const AF_H = 340;
+const AF_S = 64;
+const AF_WD = AF_W / AF_S;
+const AF_HD = AF_H / AF_S;
+const AF_TRAIL = 24;
+
+const cm = (a: Complex, b: Complex): Complex => [
+  a[0] * b[0] - a[1] * b[1],
+  a[0] * b[1] + a[1] * b[0],
+];
+const cdiv = (a: Complex, b: Complex): Complex => {
+  const d = b[0] * b[0] + b[1] * b[1];
+  return [
+    (a[0] * b[0] + a[1] * b[1]) / d,
+    (a[1] * b[0] - a[0] * b[1]) / d,
+  ];
+};
+function csqrt(a: Complex): Complex {
+  const r = Math.hypot(a[0], a[1]);
+  const re = Math.sqrt((r + a[0]) / 2);
+  let im = Math.sqrt(Math.max(0, (r - a[0]) / 2));
+  if (a[1] < 0) im = -im;
+  return [re, im];
+}
+
+interface AirfoilGeometry {
+  al: number;
+  a: number;
+  G: number;
+  z0: Complex;
+  cx: number;
+  cy: number;
+  L: number;
+  Cl: number;
+  foilPath: string;
+  lift: { x: number; y1: number; y2: number; dir: number; len: number };
+  stag: { x: number; y: number };
+}
+
+interface Particle {
+  x: number;
+  y: number;
+  t: number[];
+}
+
+function joukowskiCore(aoaDeg: number, thickness: number, camber: number) {
+  const al = (aoaDeg * Math.PI) / 180;
+  const m = thickness * 0.0087;
+  const h = camber * 0.0227;
+  const a = Math.hypot(1 + m, h);
+  const beta = Math.asin(h / a);
+  const z0: Complex = [-m, h];
+  // Kutta condition: circulation set so flow leaves the trailing edge smoothly.
+  const G = 4 * Math.PI * a * Math.sin(al + beta);
+  return { al, m, h, a, beta, z0, G };
+}
+
+function mapCircle(a: number, z0: Complex) {
+  const pts: Complex[] = [];
+  let xmin = 1e9;
+  let xmax = -1e9;
+  let ymin = 1e9;
+  let ymax = -1e9;
+  for (let i = 0; i < 720; i++) {
+    const th = (i / 720) * 2 * Math.PI;
+    const z: Complex = [z0[0] + a * Math.cos(th), z0[1] + a * Math.sin(th)];
+    const iz = cdiv([1, 0], z);
+    const q: Complex = [z[0] + iz[0], z[1] + iz[1]];
+    pts.push(q);
+    if (q[0] < xmin) xmin = q[0];
+    if (q[0] > xmax) xmax = q[0];
+    if (q[1] < ymin) ymin = q[1];
+    if (q[1] > ymax) ymax = q[1];
+  }
+  return { pts, xmin, xmax, ymin, ymax };
+}
+
+function joukowskiCl(aoaDeg: number, thickness: number, camber: number) {
+  const { a, z0, G } = joukowskiCore(aoaDeg, thickness, camber);
+  const { xmin, xmax } = mapCircle(a, z0);
+  const L = xmax - xmin;
+  return (2 * G) / L;
+}
+
+function computeAirfoil(
+  aoaDeg: number,
+  thickness: number,
+  camber: number,
+): AirfoilGeometry {
+  const { al, a, beta, z0, G } = joukowskiCore(aoaDeg, thickness, camber);
+  const { pts, xmin, xmax, ymin, ymax } = mapCircle(a, z0);
+  const cx = (xmin + xmax) / 2;
+  const cy = (ymin + ymax) / 2;
+  const L = xmax - xmin;
+  const Cl = (2 * G) / L;
+
+  const toScreen = (p: Complex): Complex => [
+    AF_W / 2 + p[0] * AF_S,
+    AF_H / 2 - p[1] * AF_S,
+  ];
+  const toWind = (zt: Complex): Complex => {
+    const dx = zt[0] - cx;
+    const dy = zt[1] - cy;
+    return [
+      Math.cos(al) * dx + Math.sin(al) * dy,
+      -Math.sin(al) * dx + Math.cos(al) * dy,
+    ];
+  };
+
+  // Airfoil outline in screen coordinates.
+  let d = "";
+  pts.forEach((q, i) => {
+    const s = toScreen(toWind(q));
+    d += (i ? "L" : "M") + s[0].toFixed(1) + " " + s[1].toFixed(1);
+  });
+  const foilPath = d + "Z";
+
+  // Lift arrow at the quarter chord.
+  const qc = toScreen(toWind([xmin + L * 0.25, cy]));
+  const len = Math.max(-100, Math.min(100, Cl * 35));
+  const dir = len >= 0 ? -1 : 1;
+  const y2 = qc[1] + dir * Math.abs(len);
+
+  // Front stagnation point: minimum of |dw/dz'| on the circle, away from the
+  // trailing edge.
+  let best = 1e9;
+  let bt = 0;
+  for (let i = 0; i < 1440; i++) {
+    const th = (i / 1440) * 2 * Math.PI;
+    const dd = Math.abs(
+      Math.atan2(Math.sin(th + beta), Math.cos(th + beta)),
+    );
+    if (dd < 0.35) continue;
+    const zp: Complex = [a * Math.cos(th), a * Math.sin(th)];
+    const zp2 = cm(zp, zp);
+    const t1 = cdiv([a * a * Math.cos(al), a * a * Math.sin(al)], zp2);
+    const t2 = cdiv([0, G / (2 * Math.PI)], zp);
+    const mg = Math.hypot(
+      Math.cos(al) - t1[0] + t2[0],
+      -Math.sin(al) - t1[1] + t2[1],
+    );
+    if (mg < best) {
+      best = mg;
+      bt = th;
+    }
+  }
+  const zs: Complex = [z0[0] + a * Math.cos(bt), z0[1] + a * Math.sin(bt)];
+  const iz = cdiv([1, 0], zs);
+  const ss = toScreen(toWind([zs[0] + iz[0], zs[1] + iz[1]]));
+
+  return {
+    al,
+    a,
+    G,
+    z0,
+    cx,
+    cy,
+    L,
+    Cl,
+    foilPath,
+    lift: { x: qc[0], y1: qc[1], y2, dir, len },
+    stag: { x: ss[0], y: ss[1] },
+  };
+}
+
+/** Velocity at a wind-frame point; null if inside the airfoil. */
+function vel(px: number, py: number, geo: AirfoilGeometry): Complex | null {
+  const { al, a, G, z0, cx, cy } = geo;
+  const ca = Math.cos(al);
+  const sa = Math.sin(al);
+  const zt: Complex = [cx + ca * px - sa * py, cy + sa * px + ca * py];
+  const z2 = cm(zt, zt);
+  const sq = csqrt([z2[0] - 4, z2[1]]);
+  const za: Complex = [(zt[0] + sq[0]) / 2, (zt[1] + sq[1]) / 2];
+  const zb: Complex = [(zt[0] - sq[0]) / 2, (zt[1] - sq[1]) / 2];
+  const z =
+    Math.hypot(za[0] - z0[0], za[1] - z0[1]) >=
+    Math.hypot(zb[0] - z0[0], zb[1] - z0[1])
+      ? za
+      : zb;
+  const zp: Complex = [z[0] - z0[0], z[1] - z0[1]];
+  if (Math.hypot(zp[0], zp[1]) < a * 1.002) return null;
+  const zp2 = cm(zp, zp);
+  const t1 = cdiv([a * a * ca, a * a * sa], zp2);
+  const t2 = cdiv([0, G / (2 * Math.PI)], zp);
+  const dw: Complex = [ca - t1[0] + t2[0], -sa - t1[1] + t2[1]];
+  const zz = cm(z, z);
+  const iz = cdiv([1, 0], zz);
+  const V = cdiv(dw, [1 - iz[0], -iz[1]]);
+  const u = V[0];
+  const v = -V[1];
+  return [u * ca + v * sa, v * ca - u * sa];
+}
+
+function spawnParticle(p: Particle, init: boolean) {
+  p.x = init
+    ? (Math.random() - 0.5) * AF_WD
+    : -AF_WD / 2 - Math.random() * 0.1;
+  p.y = (Math.random() - 0.5) * AF_HD;
+  p.t = [];
+}
+
+/** Advance all particles by one RK2 step of size k. */
+function stepParticles(P: Particle[], geo: AirfoilGeometry, k: number) {
+  for (const p of P) {
+    const v1 = vel(p.x, p.y, geo);
+    if (!v1) {
+      spawnParticle(p, false);
+      continue;
+    }
+    const m1 = Math.hypot(v1[0], v1[1]);
+    const f = m1 > 3 ? 3 / m1 : 1;
+    const v2 = vel(
+      p.x + (v1[0] * f * k) / 2,
+      p.y + (v1[1] * f * k) / 2,
+      geo,
+    );
+    if (!v2) {
+      spawnParticle(p, false);
+      continue;
+    }
+    const m2 = Math.hypot(v2[0], v2[1]);
+    const f2 = m2 > 3 ? 3 / m2 : 1;
+    p.x += v2[0] * f2 * k;
+    p.y += v2[1] * f2 * k;
+    p.t.push(p.x, p.y);
+    if (p.t.length > AF_TRAIL * 2) p.t.splice(0, 2);
+    if (p.x > AF_WD / 2 + 0.1 || Math.abs(p.y) > AF_HD / 2 + 0.2) {
+      spawnParticle(p, false);
+    }
+  }
+}
+
+/** Draw all current particle trails once. */
+function drawParticleTrails(tr: CanvasRenderingContext2D, P: Particle[]) {
+  tr.clearRect(0, 0, AF_W, AF_H);
+  tr.lineWidth = 1.3;
+  tr.lineCap = "round";
+  for (let c = 0; c < 3; c++) {
+    tr.strokeStyle = "rgba(240,244,250," + (0.12 + c * 0.2) + ")";
+    tr.beginPath();
+    for (const p of P) {
+      const n = p.t.length / 2;
+      if (n < 3) continue;
+      const s = Math.floor((c * (n - 1)) / 3);
+      const e = Math.floor(((c + 1) * (n - 1)) / 3) + 1;
+      for (let i = s; i <= e && i < n; i++) {
+        const sx = AF_W / 2 + p.t[i * 2] * AF_S;
+        const sy = AF_H / 2 - p.t[i * 2 + 1] * AF_S;
+        if (i === s) tr.moveTo(sx, sy);
+        else tr.lineTo(sx, sy);
+      }
+    }
+    tr.stroke();
+  }
+}
+
+const HEATMAP_CELL = 6;
+const HEATMAP_W = Math.ceil(AF_W / HEATMAP_CELL);
+const HEATMAP_H = Math.ceil(AF_H / HEATMAP_CELL);
+let heatmapCanvas: HTMLCanvasElement | null = null;
+
+function getHeatmapCanvas() {
+  if (!heatmapCanvas) {
+    heatmapCanvas = document.createElement("canvas");
+    heatmapCanvas.width = HEATMAP_W;
+    heatmapCanvas.height = HEATMAP_H;
+  }
+  return heatmapCanvas;
+}
+
+/** Offscreen speed heatmap, scaled up onto the background canvas. */
+function drawHeatmap(
+  bg: CanvasRenderingContext2D,
+  geo: AirfoilGeometry,
+  showSpeedColors: boolean,
+) {
+  const off = getHeatmapCanvas();
+  const oc = off.getContext("2d");
+  if (!oc) return;
+  const img = oc.createImageData(HEATMAP_W, HEATMAP_H);
+  for (let j = 0; j < HEATMAP_H; j++) {
+    for (let i = 0; i < HEATMAP_W; i++) {
+      const px = ((i + 0.5) * HEATMAP_CELL - AF_W / 2) / AF_S;
+      const py = (AF_H / 2 - (j + 0.5) * HEATMAP_CELL) / AF_S;
+      const v = vel(px, py, geo);
+      const k = (j * HEATMAP_W + i) * 4;
+      let r = 11;
+      let g = 19;
+      let b = 32;
+      let alpha = 255;
+      if (v === null) {
+        alpha = 0;
+      } else if (showSpeedColors) {
+        const s = Math.hypot(v[0], v[1]);
+        if (s < 1) {
+          // Slower than wind: high pressure (warm amber).
+          const t = Math.min(1, (1 - s) * 1.1);
+          r += (245 - 11) * t;
+          g += (158 - 19) * t;
+          b += (11 - 32) * t;
+        } else {
+          // Faster than wind: low pressure (electric sky-blue).
+          const t = Math.min(1, (s - 1) / 0.7);
+          r += (56 - 11) * t;
+          g += (189 - 19) * t;
+          b += (248 - 32) * t;
+        }
+      }
+      img.data[k] = r;
+      img.data[k + 1] = g;
+      img.data[k + 2] = b;
+      img.data[k + 3] = alpha;
+    }
+  }
+  oc.putImageData(img, 0, 0);
+  bg.fillStyle = "#0b1320";
+  bg.fillRect(0, 0, AF_W, AF_H);
+  bg.imageSmoothingEnabled = true;
+  bg.imageSmoothingQuality = "high";
+  bg.globalAlpha = 0.75;
+  bg.drawImage(off, 0, 0, AF_W, AF_H);
+  bg.globalAlpha = 1;
+}
+
+function AirfoilSimulation({
+  values,
+  sliders,
+}: {
+  values: Record<string, number>;
+  sliders: InteractiveSlider[];
+}) {
+  const [showSpeedColors, setShowSpeedColors] = useState(true);
+
+  const aoaDeg = sliderValue(values, sliders, "aoa", 8);
+  const thickness = sliderValue(values, sliders, "thickness", 12);
+  const camber = sliderValue(values, sliders, "camber", 2);
+
+  // Keep the latest slider values in a ref; apply them to geometry at most
+  // once per animation frame by cancelling any pending frame on each change.
+  const latestParamsRef = useRef({ aoa: aoaDeg, thickness, camber });
+  const [appliedParams, setAppliedParams] = useState({
+    aoa: aoaDeg,
+    thickness,
+    camber,
+  });
+  const paramsRafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    latestParamsRef.current = { aoa: aoaDeg, thickness, camber };
+    paramsRafRef.current = requestAnimationFrame(() => {
+      paramsRafRef.current = null;
+      const latest = latestParamsRef.current;
+      setAppliedParams((prev) =>
+        prev.aoa === latest.aoa &&
+        prev.thickness === latest.thickness &&
+        prev.camber === latest.camber
+          ? prev
+          : latest,
+      );
+    });
+    return () => {
+      if (paramsRafRef.current !== null) {
+        cancelAnimationFrame(paramsRafRef.current);
+        paramsRafRef.current = null;
+      }
+    };
+  }, [aoaDeg, thickness, camber]);
+
+  const geo = useMemo(
+    () =>
+      computeAirfoil(
+        appliedParams.aoa,
+        appliedParams.thickness,
+        appliedParams.camber,
+      ),
+    [appliedParams],
+  );
+
+  const bgRef = useRef<HTMLCanvasElement>(null);
+  const fxRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const ctxRef = useRef<{
+    bg: CanvasRenderingContext2D;
+    tr: CanvasRenderingContext2D;
+  } | null>(null);
+  const geoRef = useRef<AirfoilGeometry>(geo);
+  const particlesRef = useRef<Particle[]>([]);
+  const particleCountRef = useRef<number>(650);
+
+  // HiDPI-aware canvas setup once on mount.
+  useEffect(() => {
+    const bg = bgRef.current;
+    const fx = fxRef.current;
+    if (!bg || !fx) return;
+    particleCountRef.current =
+      window.innerWidth < 500 || (navigator.hardwareConcurrency ?? 8) <= 4
+        ? 300
+        : 650;
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    bg.width = AF_W * dpr;
+    bg.height = AF_H * dpr;
+    fx.width = AF_W * dpr;
+    fx.height = AF_H * dpr;
+    const bgCtx = bg.getContext("2d");
+    const trCtx = fx.getContext("2d");
+    if (!bgCtx || !trCtx) return;
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    trCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctxRef.current = { bg: bgCtx, tr: trCtx };
+  }, []);
+
+  // Recompute geometry / reset particles / redraw heatmap on input change.
+  useEffect(() => {
+    const ctx = ctxRef.current;
+    if (!ctx) return;
+    geoRef.current = geo;
+    const P = particlesRef.current;
+    for (let i = 0; i < particleCountRef.current; i++) {
+      let p = P[i];
+      if (!p) {
+        p = { x: 0, y: 0, t: [] };
+        P[i] = p;
+      }
+      spawnParticle(p, true);
+    }
+    drawHeatmap(ctx.bg, geo, showSpeedColors);
+    ctx.tr.clearRect(0, 0, AF_W, AF_H);
+
+    // With reduced motion, pre-step particles and draw a static snapshot once.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (let i = 0; i < 60; i++) {
+        stepParticles(P, geo, (1 / 60) * 1.8);
+      }
+      drawParticleTrails(ctx.tr, P);
+    }
+  }, [geo, showSpeedColors]);
+
+  // RK2 particle tracer; cancels on unmount, pauses off-screen, and stays
+  // static when the user prefers reduced motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    let rafId: number | null = null;
+    let inView = true;
+    let last = performance.now();
+
+    const frame = (now: number) => {
+      rafId = null;
+      const ctx = ctxRef.current;
+      const geoNow = geoRef.current;
+      if (ctx && geoNow) {
+        const dt = Math.min(0.04, (now - last) / 1000);
+        last = now;
+        stepParticles(particlesRef.current, geoNow, dt * 1.8);
+        drawParticleTrails(ctx.tr, particlesRef.current);
+      } else {
+        last = now;
+      }
+      if (inView) {
+        rafId = requestAnimationFrame(frame);
+      }
+    };
+
+    const start = () => {
+      if (rafId === null) {
+        last = performance.now();
+        rafId = requestAnimationFrame(frame);
+      }
+    };
+    const stop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          inView = entry.isIntersecting;
+          if (inView) start();
+          else stop();
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(stage);
+    start();
+
+    return () => {
+      stop();
+      observer.disconnect();
+    };
+  }, []);
+
+  const showLift = Math.abs(geo.lift.len) >= 6;
+  const liftLabelY = Math.min(
+    AF_H - 8,
+    Math.max(28, geo.lift.y2 + (geo.lift.dir < 0 ? 16 : 6)),
+  );
+  const stagLabelX = Math.max(186, geo.stag.x - 16);
+  const stagLabelY = Math.min(
+    AF_H - 12,
+    Math.max(26, geo.stag.y + (geo.stag.y > AF_H / 2 ? 26 : -12)),
+  );
+
+  return (
+    <div className="w-full">
+      <div
+        ref={stageRef}
+        className="relative w-full max-w-[340px] mx-auto aspect-[2/1] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-[#0b1320]"
+      >
+        <canvas ref={bgRef} className="absolute inset-0 w-full h-full" />
+        <canvas ref={fxRef} className="absolute inset-0 w-full h-full" />
+        <svg
+          viewBox={`0 0 ${AF_W} ${AF_H}`}
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          role="img"
+          aria-label="Airfoil in moving air"
+        >
+          <path
+            d={geo.foilPath}
+            fill="#0f766e"
+            stroke="#38bdf8"
+            strokeWidth={1.5}
+            strokeLinejoin="round"
+          />
+          {showLift && (
+            <g>
+              <line
+                x1={geo.lift.x}
+                y1={geo.lift.y1}
+                x2={geo.lift.x}
+                y2={geo.lift.y2}
+                stroke="#5eead4"
+                strokeWidth={5}
+                strokeLinecap="round"
+              />
+              <path
+                d={`M${geo.lift.x} ${geo.lift.y2 + geo.lift.dir * 3}l-10 ${-geo.lift.dir * 15}h20z`}
+                fill="#5eead4"
+              />
+              <text
+                x={geo.lift.x + 14}
+                y={liftLabelY}
+                fill="#5eead4"
+                fontSize={24}
+                fontWeight={600}
+                fontFamily="system-ui,sans-serif"
+              >
+                L
+              </text>
+            </g>
+          )}
+          <circle
+            cx={geo.stag.x}
+            cy={geo.stag.y}
+            r={7}
+            fill="#fbbf24"
+            stroke="#0b1320"
+            strokeWidth={2.5}
+          />
+          <text
+            x={stagLabelX}
+            y={stagLabelY}
+            textAnchor="end"
+            fill="#fbbf24"
+            fontSize={22}
+            fontFamily="system-ui,sans-serif"
+          >
+            stagnation point
+          </text>
+          <text
+            x={16}
+            y={38}
+            fill="#aab0bd"
+            fontSize={22}
+            fontFamily="system-ui,sans-serif"
+          >
+            Wind
+          </text>
+          <line
+            x1={16}
+            y1={58}
+            x2={84}
+            y2={58}
+            stroke="#aab0bd"
+            strokeWidth={3}
+          />
+          <path d="M84 58l-13-7v14z" fill="#aab0bd" />
+        </svg>
+      </div>
+
+      {/* Compact legend + speed-colour toggle */}
+      <div className="mt-1 max-w-[340px] mx-auto flex items-center justify-between gap-2 text-[0.62rem] text-zinc-500 dark:text-zinc-400">
+        <div className="flex items-center gap-2 min-h-[16px]">
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <span
+              className="inline-block w-2 h-2 rounded-sm"
+              style={{ backgroundColor: "#f59e0b" }}
+            />
+            Slower (high P)
+          </span>
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <span
+              className="inline-block w-2 h-2 rounded-sm"
+              style={{ backgroundColor: "#38bdf8" }}
+            />
+            Faster (low P)
+          </span>
+        </div>
+        <label className="inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">
+          <input
+            type="checkbox"
+            checked={showSpeedColors}
+            onChange={(e) => setShowSpeedColors(e.target.checked)}
+            data-no-swipe
+            onTouchStart={stopPropagation}
+            onTouchMove={stopPropagation}
+            onTouchEnd={stopPropagation}
+            className="w-3 h-3 accent-teal-600 dark:accent-teal-400"
+          />
+          Speed colours
+        </label>
+      </div>
+
+      {Math.abs(aoaDeg) > 12 && (
+        <p className="mt-1 max-w-[340px] mx-auto text-[0.65rem] text-amber-500">
+          Beyond about 12 to 16° a real wing stalls and lift collapses. This
+          smooth-flow model does not capture that, so the lift shown here is too
+          high.
+        </p>
+      )}
+    </div>
+  );
+}
+
+const readoutAirfoil = (
+  values: Record<string, number>,
+  sliders: InteractiveSlider[],
+) => {
+  const aoaDeg = sliderValue(values, sliders, "aoa", 8);
+  const thickness = sliderValue(values, sliders, "thickness", 12);
+  const camber = sliderValue(values, sliders, "camber", 2);
+  const cl = joukowskiCl(aoaDeg, thickness, camber).toFixed(2);
+  return (
+    <>
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400">
+        AoA:
+      </span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        {aoaDeg.toFixed(0)}°
+      </span>{" "}
+      <span className="text-[0.7rem] text-zinc-500 dark:text-zinc-400 mx-1">|</span>{" "}
+      <span className="text-teal-600 dark:text-teal-400 font-semibold">
+        C_L ≈ {cl}
+      </span>
+    </>
+  );
+};
+
+const variantRender: Record<string, (values: Record<string, number>, sliders: InteractiveSlider[]) => React.ReactNode> = {
+  "sine-wave": renderSineWave,
+  "vector-addition": renderVectorAddition,
+  "projectile-motion": renderProjectileMotion,
+};
+
+const variantReadout: Record<string, (values: Record<string, number>, sliders: InteractiveSlider[]) => React.ReactNode> = {
+  "sine-wave": readoutSineWave,
+  "vector-addition": readoutVectorAddition,
+  "projectile-motion": readoutProjectile,
+  "airfoil-flow": readoutAirfoil,
+};
+
+export default function InteractivePlotCard({ card }: InteractivePlotCardProps) {
+  const sliders = resolveSliders(card);
+  const [values, setValues] = useState<Record<string, number>>(
+    Object.fromEntries(sliders.map((s) => [s.id, s.value]))
+  );
+
+  const setSlider = useCallback(
+    (id: string, value: number) => {
+      setValues((prev) => ({ ...prev, [id]: value }));
+    },
+    []
+  );
+
+  const renderVariant = variantRender[card.variant] ?? variantRender["sine-wave"];
+  const readoutVariant = variantReadout[card.variant] ?? variantReadout["sine-wave"];
+
+  return (
+    <div className="max-w-xl mx-auto w-full flex flex-col gap-3 sm:gap-4 text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-start gap-3">
+        <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 text-sm font-semibold">
+          📉
+        </div>
+        <div className="flex-1">
+          <h2 className="text-xl font-bold tracking-tight">{card.title}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {card.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Live readout bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+        <div className="flex gap-3 text-sm font-mono text-zinc-500 dark:text-zinc-400">
+          {readoutVariant(values, sliders)}
+        </div>
+      </div>
+
+      {/* SVG simulation wrapped so pointer/touch drags stay inside and don't
+          bubble up to the vertical snap scroller. The airfoil variant renders
+          its own stateful component with the compact legend/toggle. */}
+      {card.variant === "airfoil-flow" ? (
+        <AirfoilSimulation values={values} sliders={sliders} />
+      ) : (
+        <div
+          className="w-full max-w-[340px] mx-auto touch-none h-40 sm:h-56"
+          onTouchStart={stopPropagation}
+          onTouchMove={stopPropagation}
+          onTouchEnd={stopPropagation}
+        >
+          <svg
+            width={PLOT_WIDTH}
+            height={PLOT_HEIGHT}
+            viewBox={`0 0 ${PLOT_WIDTH} ${PLOT_HEIGHT}`}
+            className="block w-full h-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+            aria-label={card.title}
+            role="img"
+          >
+            {renderVariant(values, sliders)}
+          </svg>
+          <p className="mt-2 text-[0.7rem] text-zinc-500 dark:text-zinc-400 text-center">
+            Drag a slider — the simulation redraws instantly. Touching the sliders won’t
+            swipe to the next card.
+          </p>
+        </div>
+      )}
+
+      {/* Sliders — touch-friendly, scroll-safe. Three or more sliders use a
+          compact two-column grid so the card still fits on 100dvh phones. */}
+      <div
+        className={cn(
+          "mt-3 sm:mt-4",
+          sliders.length >= 3
+            ? "grid grid-cols-2 gap-x-3 gap-y-2"
+            : "space-y-2 sm:space-y-3",
+        )}
+      >
+        {sliders.map((s, i) => {
+          const val = values[s.id];
+          const pct = ((val - s.min) / (s.max - s.min)) * 100;
+          const compact = sliders.length >= 3;
+          const decimals = s.step >= 1 ? 0 : 2;
+          return (
+            <div
+              key={s.id}
+              className={cn("space-y-0.5", compact && i === 0 && "col-span-2")}
+            >
+              <div
+                className={cn(
+                  "flex justify-between",
+                  compact ? "text-[0.7rem]" : "text-xs",
+                )}
+              >
+                <label className="font-medium text-zinc-700 dark:text-zinc-300">
+                  {s.label}
+                </label>
+                <span className="font-mono text-teal-600 dark:text-teal-400">
+                  {val.toFixed(decimals)} {s.unit}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={s.min}
+                max={s.max}
+                step={s.step}
+                value={val}
+                onChange={(e) => setSlider(s.id, Number(e.target.value))}
+                data-no-swipe
+                onTouchStart={stopPropagation}
+                onTouchMove={stopPropagation}
+                onTouchEnd={stopPropagation}
+                style={{ "--pct": `${pct}%` } as unknown as React.CSSProperties}
+                className={cn(
+                  "w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-teal-600 dark:accent-teal-400 touch-none",
+                )}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      {card.mediaUrl && (
+        <div className="mt-4">
+          <ManimMedia
+            mediaUrl={card.mediaUrl}
+            mediaType={card.mediaType}
+            mediaAlt={card.mediaAlt}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/IntuitionCard.tsx">
+"use client";
+
+import type { IntuitionCard } from "@/lib/types";
+import ManimMedia from "@/components/ManimMedia";
+
+interface IntuitionCardProps {
+  card: IntuitionCard;
+}
+
+export default function IntuitionCard({ card }: IntuitionCardProps) {
+  return (
+    <div className="max-w-xl mx-auto w-full flex flex-col gap-4 text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-start gap-3">
+        <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400 text-sm font-semibold">
+          💡
+        </div>
+        <div className="flex-1">
+          <h2 className="text-xl font-bold tracking-tight">{card.title}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {card.hook}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+          Takeaway
+        </h3>
+        <p className="text-sm leading-relaxed text-zinc-800 dark:text-zinc-200 italic">
+          {card.takeaway}
+        </p>
+      </div>
+
+      {card.mediaUrl && (
+        <div className="mt-4">
+          <ManimMedia
+            mediaUrl={card.mediaUrl}
+            mediaType={card.mediaType}
+            mediaAlt={card.mediaAlt}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/ManimMedia.tsx">
+"use client";
+
+interface ManimMediaProps {
+  /** URL path relative to public/, e.g. "/media/wave-propagation.mp4". */
+  mediaUrl: string;
+  /** "video" or "image". Defaults to "video". */
+  mediaType?: "video" | "image";
+  /** Alt text for accessibility. */
+  mediaAlt?: string;
+}
+
+export default function ManimMedia({
+  mediaUrl,
+  mediaType = "video",
+  mediaAlt,
+}: ManimMediaProps) {
+  const isVideo = mediaType === "video";
+
+  return (
+    <div className="mt-4 flex flex-col items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/30 overflow-hidden">
+      {isVideo ? (
+        <video
+          src={mediaUrl}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full max-w-[640px] h-auto block"
+          aria-label={mediaAlt || "Manim animation"}
+        />
+      ) : (
+        <img
+          src={mediaUrl}
+          alt={mediaAlt || "Manim illustration"}
+          className="w-full max-w-[640px] h-auto block"
+        />
+      )}
+      {mediaAlt && (
+        <p className="text-[0.75rem] text-zinc-500 dark:text-zinc-400 text-center px-2">
+          {mediaAlt}
+        </p>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/QuizCard.tsx">
+"use client";
+
+import { useCallback, useState, useSyncExternalStore } from "react";
+import type { QuizCard } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { LS_PREFIX, getQuizAnswer, setQuizAnswer } from "@/lib/storage";
+import ManimMedia from "@/components/ManimMedia";
+
+interface QuizCardProps {
+  deckId: string;
+  card: QuizCard;
+  /** Called when the user answers this quiz card. */
+  onAnswered?: (cardId: string, optionId: string) => void;
+  /** When true, ignores persisted answers and does not persist new answers. */
+  ephemeral?: boolean;
+}
+
+// Cached immutable server snapshot (primitive) so getServerSnapshot returns
+// the same value every call — avoids the "result of getServerSnapshot should
+// be cached to avoid an infinite loop" error from useSyncExternalStore.
+const quizServerSnapshot: string | undefined = undefined;
+
+export default function QuizCard({ deckId, card, onAnswered, ephemeral = false }: QuizCardProps) {
+  // Persisted quiz answer read from localStorage after mount only. Initial
+  // render is deterministic and unanswered — matches SSR exactly.
+  // Returns a primitive (string | undefined) so React's Object.is equality
+  // check doesn't see a new object reference on every call.
+  // When ephemeral, always return undefined (never read persisted answer).
+  const restoredSelectedId: string | undefined = useSyncExternalStore(
+    useCallback((onStoreChange) => {
+      const handleStorage = (e: StorageEvent) => {
+        if (e.key && e.key.startsWith(`${LS_PREFIX}:`)) onStoreChange();
+      };
+      window.addEventListener("storage", handleStorage);
+      return () => window.removeEventListener("storage", handleStorage);
+    }, []),
+    () => (ephemeral ? undefined : getQuizAnswer(deckId, card.id)),
+    () => quizServerSnapshot
+  );
+
+  // Local state for immediate UI feedback on user tap (event handler, not
+  // inside an effect body — safe to call setState here).
+  const [userSelectedId, setUserSelectedId] = useState<string | undefined>(
+    undefined
+  );
+
+  // Displayed answer: user tap takes precedence over restored persisted value.
+  const selectedId = ephemeral ? userSelectedId : (userSelectedId ?? restoredSelectedId);
+  const isCorrect = selectedId === card.correctId;
+  const alreadyAnswered = selectedId !== undefined;
+  const showFeedback = alreadyAnswered;
+
+  const handleSelect = useCallback(
+    (id: string) => {
+      setUserSelectedId(id);
+      if (!ephemeral) {
+        setQuizAnswer(deckId, card.id, id);
+      }
+      onAnswered?.(card.id, id);
+    },
+    [deckId, card.id, ephemeral, onAnswered]
+  );
+
+  return (
+    <div className="max-w-xl mx-auto w-full flex flex-col gap-4 text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-start gap-3">
+        <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900 text-amber-600 dark:text-amber-400 text-sm font-semibold">
+          ❓
+        </div>
+        <div className="flex-1">
+          <h2 className="text-xl font-bold tracking-tight">{card.title}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {card.question}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2">
+        {card.options.map((opt) => {
+          const selected = selectedId === opt.id;
+          const correct = opt.id === card.correctId;
+          const showResult = showFeedback && selected;
+          const isWrong = showResult && selected && !correct;
+
+          return (
+            <button
+              key={opt.id}
+              onClick={() => handleSelect(opt.id)}
+              disabled={alreadyAnswered}
+              aria-pressed={selected}
+              className={cn(
+                "flex items-center justify-between w-full px-4 py-3 rounded-xl border text-left transition-colors",
+                alreadyAnswered
+                  ? correct
+                    ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-900/20 text-emerald-900 dark:text-emerald-200"
+                    : isWrong
+                      ? "border-rose-500 bg-rose-50/60 dark:bg-rose-900/20 text-rose-900 dark:text-rose-200"
+                      : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200"
+                  : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+              )}
+            >
+              <span className={cn("font-medium", selected && "font-semibold")}>
+                {opt.text}
+              </span>
+              {showResult && selected ? (
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  {correct ? (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={3}
+                      d="M5 13l4 4L19 7"
+                    />
+                  ) : (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={3}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  )}
+                </svg>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+
+      {showFeedback && selectedId !== undefined && (
+        <div
+          className={cn(
+            "mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 rounded-lg p-3",
+            isCorrect
+              ? "bg-emerald-50/60 dark:bg-emerald-900/10 border-emerald-200/50 dark:border-emerald-900/30"
+              : "bg-rose-50/60 dark:bg-rose-900/10 border-rose-200/50 dark:border-rose-900/30"
+          )}
+        >
+          <div className="flex items-start gap-2 mb-1">
+            <span className={cn("font-semibold", isCorrect ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400")}>
+              {isCorrect ? "Correct!" : "Not quite."}
+            </span>
+          </div>
+          <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+            {card.explanation}
+          </p>
+        </div>
+      )}
+
+      {card.mediaUrl && (
+        <div className="mt-4">
+          <ManimMedia
+            mediaUrl={card.mediaUrl}
+            mediaType={card.mediaType}
+            mediaAlt={card.mediaAlt}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/sw-registration.tsx">
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * Registers the Math in Motion service worker.
+ *
+ * Only registers in production builds so Next.js dev / HMR is never broken.
+ * Safe to mount in the root layout: it returns null and has no UI.
+ */
+export default function SWRegistration() {
+  useEffect(() => {
+    if (
+      process.env.NODE_ENV === "production" &&
+      typeof window !== "undefined" &&
+      "serviceWorker" in navigator
+    ) {
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then((registration) => {
+          console.log("[Math in Motion] Service Worker registered:", registration.scope);
+        })
+        .catch((error) => {
+          console.error("[Math in Motion] Service Worker registration failed:", error);
+        });
+    }
+  }, []);
+
+  return null;
+}
+</file>
+
+<file path="src/components/SwipeDeck.tsx">
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { notFound, useRouter } from "next/navigation";
+import type { Card, Deck } from "@/lib/types";
+import {
+  deckProgress,
+  getQuizAnswer,
+  resetDeckProgress,
+  setLastViewed,
+  setCompleted,
+} from "@/lib/storage";
+import CardShell from "@/components/CardShell";
+import IntuitionCard from "@/components/IntuitionCard";
+import FormulaCard from "@/components/FormulaCard";
+import InteractivePlotCard from "@/components/InteractivePlotCard";
+import QuizCard from "@/components/QuizCard";
+
+interface SwipeDeckProps {
+  slug: string;
+  deck: Deck;
+  /** When true, quiz answers are tracked only for this session (not persisted). */
+  ephemeral?: boolean;
+}
+
+function renderCard(card: Card, deckId: string, onAnswered: (cardId: string, optionId: string) => void, ephemeral: boolean) {
+  switch (card.type) {
+    case "intuition":
+      return <IntuitionCard key={card.id} card={card} />;
+    case "formula":
+      return <FormulaCard key={card.id} card={card} />;
+    case "interactive":
+      return <InteractivePlotCard key={card.id} card={card} />;
+    case "quiz":
+      return (
+        <QuizCard
+          key={card.id}
+          deckId={deckId}
+          card={card}
+          onAnswered={onAnswered}
+          ephemeral={ephemeral}
+        />
+      );
+    default:
+      return null;
+  }
+}
+
+export default function SwipeDeck({ slug, deck, ephemeral = false }: SwipeDeckProps) {
+  const { cards } = deck;
+  const total = cards.length;
+  const router = useRouter();
+
+  // Always start on slide index 0 (Card 1 of 10) — never restore a stale
+  // lastViewed index from localStorage.
+  const [navIndex, setNavIndex] = useState<number>(0);
+  const navIndexRef = useRef<number>(0);
+  const cardIndex = navIndex;
+  const card = cards[cardIndex];
+
+  const setIndex = useCallback((next: number) => {
+    navIndexRef.current = next;
+    setNavIndex(next);
+  }, []);
+
+  const handleDone = useCallback(() => {
+    const current = cards[navIndexRef.current];
+    if (current) setCompleted(slug, current.id, true);
+    router.push("/explore");
+  }, [router, slug, cards]);
+
+  // Read saved completion progress from localStorage only after mount so the
+  // initial server/client render matches (both start at 0% complete).
+  const [mounted, setMounted] = useState<boolean>(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Quiz version counter: incremented whenever a quiz is answered so that
+  // maxAllowedIndex can be recomputed and the next card unlocked.
+  const [quizVersion, setQuizVersion] = useState(0);
+
+  // Track quiz answers for ephemeral sessions only (not persisted to localStorage).
+  const [sessionAnswers, setSessionAnswers] = useState<Record<string, string>>({});
+
+  // Determine how far the user may advance. Before mount, default to 0 if the
+  // first card is a quiz (unanswered), otherwise total - 1. After mount, find
+  // the first unanswered quiz card and gate there; otherwise allow the last
+  // card. Recompute whenever quizVersion changes (i.e., when a quiz is answered).
+  const { maxAllowedIndex, isCurrentCardBlocked } = useMemo(() => {
+    if (!mounted) {
+      const firstQuizIndex = cards.findIndex((c) => c.type === "quiz");
+      return {
+        maxAllowedIndex: firstQuizIndex >= 0 ? firstQuizIndex : total - 1,
+        isCurrentCardBlocked: false,
+      };
+    }
+    const firstUnansweredQuiz = cards.findIndex(
+      (c) =>
+        c.type === "quiz" &&
+        !(ephemeral ? sessionAnswers[c.id] : getQuizAnswer(slug, c.id))
+    );
+    const maxAllowed =
+      firstUnansweredQuiz >= 0 ? firstUnansweredQuiz : total - 1;
+    const isCurrentBlocked =
+      card.type === "quiz" &&
+      !(ephemeral ? sessionAnswers[card.id] : getQuizAnswer(slug, card.id));
+    return { maxAllowedIndex: maxAllowed, isCurrentCardBlocked: isCurrentBlocked };
+  }, [quizVersion, mounted, cards, total, slug, card, ephemeral, sessionAnswers]);
+
+  const progress = mounted ? deckProgress(slug, total).percent : 0;
+  const done = mounted ? deckProgress(slug, total).done : 0;
+
+  const handleReset = useCallback(() => {
+    resetDeckProgress(slug);
+    setIndex(0);
+    setQuizVersion((v) => v + 1);
+  }, [slug, setIndex, setQuizVersion]);
+
+  // Quiz answer handler: persists to localStorage (normal mode) or session state (ephemeral mode).
+  // A quiz counts as complete as soon as it is answered.
+  const onAnswered = useCallback(
+    (cardId: string, optionId: string) => {
+      if (ephemeral) {
+        setSessionAnswers((prev) => ({ ...prev, [cardId]: optionId }));
+      }
+      setCompleted(slug, cardId, true);
+      setQuizVersion((v) => v + 1);
+    },
+    [ephemeral, slug, setSessionAnswers, setQuizVersion]
+  );
+
+  // Ignore rapid duplicate button presses within ~150ms so double-clicks
+  // never skip a slide.
+  const lastNavTimeRef = useRef<number>(0);
+
+  const goPrev = useCallback(() => {
+    const now = Date.now();
+    if (now - lastNavTimeRef.current < 150) return;
+    lastNavTimeRef.current = now;
+    setIndex(Math.max(0, navIndexRef.current - 1));
+  }, [setIndex]);
+
+  const goNext = useCallback(() => {
+    const now = Date.now();
+    if (now - lastNavTimeRef.current < 150) return;
+    lastNavTimeRef.current = now;
+    const from = navIndexRef.current;
+    const to = Math.min(maxAllowedIndex, from + 1);
+    if (to > from) {
+      setCompleted(slug, cards[from].id, true);
+      setIndex(to);
+    }
+  }, [maxAllowedIndex, cards, setIndex, slug]);
+
+  const goTo = useCallback(
+    (next: number) => {
+      const now = Date.now();
+      if (now - lastNavTimeRef.current < 150) return;
+      lastNavTimeRef.current = now;
+      const from = navIndexRef.current;
+      const target = Math.max(0, Math.min(maxAllowedIndex, next));
+      if (target > from) {
+        setCompleted(slug, cards[from].id, true);
+      }
+      setIndex(target);
+    },
+    [maxAllowedIndex, cards, setIndex, slug]
+  );
+
+  // Remember the last viewed card, but only mark cards complete when the user
+  // actually moves past them (handled in navigation/answer handlers).
+  useEffect(() => {
+    setLastViewed(slug, card.id);
+  }, [slug, card.id]);
+
+  const goJump = useCallback((i: number) => goTo(i), [goTo]);
+
+  if (!card) {
+    notFound();
+  }
+
+  return (
+    <div className="flex flex-col h-[100dvh] w-full overflow-hidden bg-zinc-50 dark:bg-black">
+      <CardShell
+        index={cardIndex}
+        total={total}
+        progress={progress}
+        shortLabel={deck.shortLabel}
+        shortUrl={deck.shortUrl}
+        maxAllowedIndex={maxAllowedIndex}
+        isCurrentCardBlocked={isCurrentCardBlocked}
+        onPrev={goPrev}
+        onNext={goNext}
+        onJump={goJump}
+        onDone={handleDone}
+        {...(ephemeral ? {} : { onReset: handleReset })}
+      >
+        {cards.map((c) =>
+          renderCard(c, slug, onAnswered, ephemeral)
+        )}
+      </CardShell>
+      <div className="text-[0.7rem] text-zinc-400 dark:text-zinc-500 text-center mx-auto mt-2">
+        {done} / {total} cards complete
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/lib/decks.ts">
+/**
+ * Deck registry.
+ *
+ * Imports live JSON deck definitions from `content/decks/*.json` and exposes a
+ * slug-keyed map plus a lookup helper. No database, no build-time generation —
+ * these are plain client imports bundled with the app.
+ */
+
+import type { Deck } from "./types";
+
+import wavesIntro from "../../content/decks/waves-intro.json";
+import vectorsAndMotion from "../../content/decks/vectors-and-motion.json";
+import fluidMechanics from "../../content/decks/fluid-mechanics.json";
+
+export const DECKS: Record<string, Deck> = {
+  [wavesIntro.slug]: wavesIntro as Deck,
+  [vectorsAndMotion.slug]: vectorsAndMotion as Deck,
+  [fluidMechanics.slug]: fluidMechanics as Deck,
+};
+
+export const DECK_SLUGS = Object.keys(DECKS);
+
+/** Look up a deck by slug. Returns undefined if not found (404 handled by route). */
+export function getDeck(slug: string): Deck | undefined {
+  return DECKS[slug];
+}
+
+/** The default / starter deck (used for the "/" redirect). */
+export const STARTER_DECK_SLUG = "waves-intro";
+</file>
+
+<file path="src/lib/storage.ts">
+/**
+ * localStorage persistence for Math in Motion.
+ *
+ * Completeness, last-viewed card, and quiz answers are stored under namespaced
+ * keys so they never collide with other apps on the same origin. All reads and
+ * writes degrade gracefully if localStorage is unavailable (e.g. private mode).
+ */
+
+import type { PersistedState } from "./types";
+import { emptyState } from "./types";
+import { LS_PREFIX, deckLastViewedKey, lsKey } from "./types";
+
+const STORAGE_AVAILABLE = (() => {
+  try {
+    const key = "__mim_test__";
+    localStorage.setItem(key, "1");
+    localStorage.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+function saveJSON(key: string, value: unknown): void {
+  if (!STORAGE_AVAILABLE) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Quota exceeded or private mode — silently ignore.
+  }
+}
+
+/** Load the whole persisted state, or a fresh empty state. */
+export function loadState(): PersistedState {
+  if (!STORAGE_AVAILABLE) return { ...emptyState };
+  try {
+    const raw = localStorage.getItem(`${LS_PREFIX}:state`);
+    return raw ? (JSON.parse(raw) as PersistedState) : { ...emptyState };
+  } catch {
+    return { ...emptyState };
+  }
+}
+
+/** Persist the whole state. */
+export function saveState(state: PersistedState): void {
+  saveJSON(`${LS_PREFIX}:state`, state);
+}
+
+/* ------------------------------------------------------------------ */
+/* Convenience accessors                                              */
+/* ------------------------------------------------------------------ */
+
+/** Has the user marked this card complete? */
+export function isCompleted(deckId: string, cardId: string): boolean {
+  const state = loadState();
+  return !!state.completed[deckId]?.[cardId];
+}
+
+/** Mark a card complete (or incomplete). */
+export function setCompleted(deckId: string, cardId: string, done: boolean): void {
+  const state = loadState();
+  state.completed[deckId] = state.completed[deckId] || {};
+  state.completed[deckId][cardId] = done;
+  saveState(state);
+}
+
+/** Get the last viewed card id for a deck. */
+export function getLastViewed(deckId: string): string | undefined {
+  const state = loadState();
+  return state.lastViewed[deckId] || undefined;
+}
+
+/** Record the last viewed card id for a deck. */
+export function setLastViewed(deckId: string, cardId: string): void {
+  const state = loadState();
+  state.lastViewed[deckId] = cardId;
+  saveState(state);
+}
+
+/** Get the user's quiz answer for a card. */
+export function getQuizAnswer(deckId: string, cardId: string): string | undefined {
+  const state = loadState();
+  return state.quizAnswers[deckId]?.[cardId];
+}
+
+/** Record the user's quiz answer for a card. */
+export function setQuizAnswer(deckId: string, cardId: string, optionId: string): void {
+  const state = loadState();
+  state.quizAnswers[deckId] = state.quizAnswers[deckId] || {};
+  state.quizAnswers[deckId][cardId] = optionId;
+  saveState(state);
+}
+
+/** Completion progress for a deck: { done, total, percent }. */
+export function deckProgress(deckId: string, totalCards: number) {
+  const state = loadState();
+  const done = Object.values(state.completed[deckId] || {}).filter(Boolean).length;
+  return { done, total: totalCards, percent: totalCards ? Math.round((done / totalCards) * 100) : 0 };
+}
+
+/** Reset all persisted progress for a deck (completion, last-viewed, quiz answers). */
+export function resetDeckProgress(deckId: string): void {
+  const state = loadState();
+  delete state.completed[deckId];
+  delete state.lastViewed[deckId];
+  delete state.quizAnswers[deckId];
+  saveState(state);
+}
+
+/* ------------------------------------------------------------------ */
+/* Explore / "For You" preferences                                    */
+/* ------------------------------------------------------------------ */
+
+export interface ExplorePrefs {
+  /** Selected subject filter (undefined = all). */
+  subject?: string;
+  /** Selected grade level filter (undefined = all). */
+  gradeLevel?: string;
+  /** Selected tag filters. */
+  tags: string[];
+}
+
+export interface ForYouPrefs {
+  /** Deck slugs included in the mixed "For You" sequence. */
+  deckSlugs: string[];
+  /** Whether "For You" mode is active. */
+  enabled: boolean;
+}
+
+const EXPLORE_PREFS_KEY = `${LS_PREFIX}:explore:prefs`;
+const FOR_YOU_PREFS_KEY = `${LS_PREFIX}:forYou:prefs`;
+
+const defaultExplorePrefs: ExplorePrefs = { tags: [] };
+const defaultForYouPrefs: ForYouPrefs = { deckSlugs: [], enabled: false };
+
+/** Read persisted explore filter preferences (client only after mount). */
+export function getExplorePrefs(): ExplorePrefs {
+  if (!STORAGE_AVAILABLE) return { ...defaultExplorePrefs };
+  try {
+    const raw = localStorage.getItem(EXPLORE_PREFS_KEY);
+    return raw ? { ...defaultExplorePrefs, ...(JSON.parse(raw) as ExplorePrefs) } : { ...defaultExplorePrefs };
+  } catch {
+    return { ...defaultExplorePrefs };
+  }
+}
+
+/** Persist explore filter preferences. */
+export function saveExplorePrefs(prefs: ExplorePrefs): void {
+  saveJSON(EXPLORE_PREFS_KEY, prefs);
+}
+
+/** Read persisted "For You" preferences (client only after mount). */
+export function getForYouPrefs(): ForYouPrefs {
+  if (!STORAGE_AVAILABLE) return { ...defaultForYouPrefs };
+  try {
+    const raw = localStorage.getItem(FOR_YOU_PREFS_KEY);
+    return raw ? { ...defaultForYouPrefs, ...(JSON.parse(raw) as ForYouPrefs) } : { ...defaultForYouPrefs };
+  } catch {
+    return { ...defaultForYouPrefs };
+  }
+}
+
+/** Persist "For You" preferences. */
+export function saveForYouPrefs(prefs: ForYouPrefs): void {
+  saveJSON(FOR_YOU_PREFS_KEY, prefs);
+}
+
+export { LS_PREFIX, deckLastViewedKey, lsKey };
+</file>
+
+<file path="src/lib/types.ts">
+/**
+ * Math in Motion — v1 data model.
+ *
+ * Deck definitions live as JSON in `content/decks/*.json`. Completion state,
+ * last-viewed card, and quiz answers are persisted in `localStorage` (zero
+ * database, zero auth).
+ */
+
+export type CardType = "intuition" | "formula" | "interactive" | "quiz";
+
+/* ------------------------------------------------------------------ */
+/* Shared base                                                        */
+/* ------------------------------------------------------------------ */
+
+export interface BaseCard {
+  /** Stable id used for localStorage keys and progress tracking. */
+  id: string;
+  type: CardType;
+  /** Short heading shown at the top of the card. */
+  title: string;
+  /** Optional pre-rendered Manim media asset (video or image) served from /media/. */
+  mediaUrl?: string;
+  /** Type of media asset. Defaults to "video". */
+  mediaType?: "video" | "image";
+  /** Alt text for media accessibility. */
+  mediaAlt?: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Card variants                                                      */
+/* ------------------------------------------------------------------ */
+
+export interface IntuitionCard extends BaseCard {
+  type: "intuition";
+  /** Plain-language visual hook (1–2 sentences). */
+  hook: string;
+  /** Short takeaway (the "so what"). */
+  takeaway: string;
+}
+
+export interface FormulaCard extends BaseCard {
+  type: "formula";
+  /** LaTeX source rendered with KaTeX. */
+  equation: string;
+  /** Concise variable legend. */
+  variables: Array<{
+    symbol: string;
+    meaning: string;
+  }>;
+}
+
+export interface InteractiveSlider {
+  id: string;
+  label: string;
+  unit: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+}
+
+export interface InteractiveCard extends BaseCard {
+  type: "interactive";
+  /** Which built-in simulation to render (matches a key in InteractivePlotCard). */
+  variant: string;
+  /** Touch-friendly range sliders that drive the live readout + visual. */
+  sliders: InteractiveSlider[];
+  /** One-line plain-language summary of what the sliders do. */
+  description: string;
+}
+
+export interface QuizOption {
+  id: string;
+  text: string;
+}
+
+export interface QuizCard extends BaseCard {
+  type: "quiz";
+  question: string;
+  options: QuizOption[];
+  correctId: string;
+  /** Shown immediately after the user taps an option. */
+  explanation: string;
+}
+
+export type Card = IntuitionCard | FormulaCard | InteractiveCard | QuizCard;
+
+/* ------------------------------------------------------------------ */
+/* Deck                                                               */
+/* ------------------------------------------------------------------ */
+
+export interface Deck {
+  id: string;
+  slug: string;
+  title: string;
+  /** Optional real Short video URL for this deck. */
+  shortLabel?: string;
+  shortUrl?: string;
+  /** Subject area (e.g. "Physics", "Calculus"). */
+  subject?: string;
+  /** Grade / education level (e.g. "High School", "Undergraduate"). */
+  gradeLevel?: string;
+  /** Filter tags (e.g. ["vectors", "kinematics"]). */
+  tags?: string[];
+  /** Short plain-language description for discovery listings. */
+  description?: string;
+  cards: Card[];
+}
+
+/* ------------------------------------------------------------------ */
+/* localStorage persistence shape                                     */
+/* ------------------------------------------------------------------ */
+
+export const LS_PREFIX = "mim_v1";
+
+export interface PersistedState {
+  /** deckId -> cardId -> "1" */
+  completed: Record<string, Record<string, boolean>>;
+  /** deckId -> cardId (last viewed) */
+  lastViewed: Record<string, string>;
+  /** deckId -> cardId -> optionId (quiz answer) */
+  quizAnswers: Record<string, Record<string, string>>;
+}
+
+export const emptyState: PersistedState = {
+  completed: {},
+  lastViewed: {},
+  quizAnswers: {},
+};
+
+/**
+ * Build a namespaced localStorage key so multiple decks / future versions
+ * never collide with other apps on the same origin.
+ */
+export function lsKey(deckId: string, cardId: string, field: string): string {
+  return `${LS_PREFIX}:${deckId}:${cardId}:${field}`;
+}
+
+export function deckLastViewedKey(deckId: string): string {
+  return `${LS_PREFIX}:deck:${deckId}:lastViewed`;
+}
+</file>
+
+<file path="src/lib/utils.ts">
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+</file>
+
+<file path="REPOMIX.xml">
+
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="src/app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- PWA / mobile viewport helpers --- */
+
+/* Ensure full-screen vertical cards fill the viewport even where dvh
+   isn't supported; min-h-[100dvh] is preferred, min-h-full is fallback. */
+.min-h-\[100dvh\],
+.min-h-dvh {
+  min-height: 100vh;
+}
+
+/* Hide scrollbars on the snap scroller while keeping scrollable. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* touch-action: none utility (used on interactive sliders/SVG so dragging
+   doesn't bubble up to the vertical snap scroller). */
+.touch-none {
+  touch-action: none;
+}
+
+/* --- Range slider: fill track up to the current value --- */
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--range-color, #2dd4bf) var(--pct, 0%),
+    #cbd5e1 var(--pct, 0%)
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to right,
+      var(--range-color, #14b8a6) var(--pct, 0%),
+      #475569 var(--pct, 0%)
+    );
+  }
+}
+
+input[type="range"]::-moz-range-track {
+  background: linear-gradient(
+    to right,
+    var(--range-color, #2dd4bf) var(--pct, 0%),
+    #cbd5e1 var(--pct, 0%)
+  );
+}
+
+/* KaTeX: keep block math from overflowing narrow screens. */
+.katex {
+  overflow-x: auto;
+  display: block !important;
+}
+
+/* --- Respect reduced motion (no CSS transitions/animations) --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</file>
+
+<file path="src/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import SWRegistration from "@/components/sw-registration";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Math in Motion",
+  description:
+    "Free, ad-free, mobile-first vertical swipe lessons for STEM students. Waves, oscillation, calculus, and more — no login, no database.",
+  metadataBase: new URL("https://mathinmotion.app"),
+  openGraph: {
+    title: "Math in Motion",
+    description: "Free, ad-free STEM lessons you can swipe through.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#0b1320" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Math in Motion" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="stylesheet" href="/katex/katex.min.css" />
+      </head>
+      <body className="min-h-[100dvh] min-h-full flex flex-col">{children}<SWRegistration /></body>
+    </html>
+  );
+}
+</file>
+
+<file path="src/app/page.tsx">
+import { redirect } from "next/navigation";
+import { STARTER_DECK_SLUG } from "@/lib/decks";
+
+export default function Home() {
+  // Zero friction: landing on / immediately opens the starter deck.
+  redirect(`/deck/${STARTER_DECK_SLUG}`);
+}
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    // Vendored third-party assets (KaTeX distribution).
+    "public/**",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "math-in-motion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "validate:decks": "node scripts/validate-decks.mjs",
+    "check:airfoil": "node scripts/check-airfoil-mapping.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "katex": "^0.19.1",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-katex": "^3.1.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="README.md">
+# Math in Motion
+
+Math in Motion is a free, ad-free, offline-capable PWA that teaches STEM concepts through short, vertical swipe-card lessons. There is no backend, login, database, or payment system: decks are bundled JSON, interactive simulations run entirely in the browser, and progress is saved in `localStorage`.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # start the dev server at http://localhost:3000
+npm run build    # production build (statically prerendered pages)
+npm run start    # serve the production build
+```
+
+Other helpful checks:
+
+```bash
+npm run validate:decks   # validate content/decks/*.json
+npm run check:airfoil    # dev-only airfoil slider mapping check
+npm run lint             # ESLint
+```
+
+## Project layout
+
+- `content/decks/` — JSON deck definitions (`waves-intro.json`, `vectors-and-motion.json`, `fluid-mechanics.json`).
+- `src/app/` — Next.js App Router pages (`/`, `/deck/[slug]`, `/explore`, `/for-you`, `/offline`) and global styles.
+- `src/components/` — card renderers, the swipe deck shell, interactive simulations, and service-worker registration.
+- `src/lib/` — shared types, the deck registry, `localStorage` persistence, and small utilities.
+- `public/sw.js` — service worker that precaches the app shell and serves stale-while-revalidate pages/content with an offline fallback.
+- `public/media/` — pre-rendered Manim videos and images (see `public/media/README.md`).
+- `scripts/validate-decks.mjs` — deck/schema validator used as a CI gate.
+
+## Adding a deck
+
+1. Create `content/decks/<slug>.json`. The filename (without `.json`) should match the deck's `slug`.
+2. Register the JSON import and entry in `src/lib/decks.ts`.
+3. Run `npm run validate:decks` to check the schema, slider ids, and media paths.
+
+### Deck schema summary
+
+Required deck fields:
+
+```json
+{
+  "id": "my-deck",
+  "slug": "my-deck",
+  "title": "My Deck",
+  "cards": []
+}
+```
+
+Optional deck fields: `subject`, `gradeLevel`, `tags`, `description`, `shortLabel`, and `shortUrl` (use the real Short video URL per deck; omit `shortUrl` if there is no video link).
+
+Every card requires `id` (unique within the deck), `type` (`intuition`, `formula`, `interactive`, or `quiz`), and `title`. Cards may also include optional `mediaUrl` (a path under `/media/`), `mediaType` (`"video"` default or `"image"`), and `mediaAlt`.
+
+### Card types
+
+- `intuition` — `hook` and `takeaway` strings.
+- `formula` — `equation` (LaTeX, rendered with KaTeX) and `variables`: `[{ "symbol": "v", "meaning": "velocity" }]`.
+- `interactive` — `variant`, `description`, and `sliders`: `[{ "id", "label", "unit", "min", "max", "step", "value" }]`.
+- `quiz` — `question`, `options` (`[{ "id", "text" }]`), `correctId`, and `explanation`.
+
+### Interactive variants
+
+Slider ids must match the variant's expected ids (the validator enforces this):
+
+- `sine-wave` — `amp`, `freq`
+- `vector-addition` — `aMag`, `aAng`, `bMag`, `bAng`
+- `projectile-motion` — `speed`, `angle`
+- `airfoil-flow` — `aoa`, `thickness`, `camber`
+
+### Media
+
+Place Manim-rendered assets in `public/media/` and reference them from cards as `/media/<filename>`. See `public/media/README.md` for supported formats and an example.
+
+### Before release
+
+Add a real `shortUrl` to each deck once its Short is published; until then the 'Watch the Short' button is hidden.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>

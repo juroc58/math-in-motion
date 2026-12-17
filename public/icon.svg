@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#fbbf24" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" rx="160" fill="#0b1320" />
+  <circle cx="400" cy="410" r="230" fill="url(#coreGlow)" />
+
+  <!-- top and left loops -->
+  <path
+    d="M404 290 C374 248 376 182 404 165 C432 182 434 248 404 290 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M232 452 C205 432 168 432 160 452 C168 472 205 472 232 452 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- four-point star body -->
+  <path
+    d="M404 290 Q359 396 232 452 Q350 494 400 635 Q453 494 578 452 Q446 396 404 290 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- right loop leading into the amber particle -->
+  <path
+    d="M578 452 C596 440 618 438 634 450 C618 464 596 464 578 452 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="13"
+    stroke-linejoin="round"
+  />
+
+  <!-- glowing amber particle -->
+  <circle cx="634" cy="450" r="62" fill="url(#amberGlow)" />
+  <circle cx="634" cy="450" r="27" fill="#fbbf24" />
+  <circle cx="634" cy="450" r="9" fill="#fff7d6" />
+</svg>

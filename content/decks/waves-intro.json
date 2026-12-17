@@ -1,0 +1,115 @@
+{
+  "id": "waves-intro",
+  "slug": "waves-intro",
+  "title": "Waves & Oscillation",
+  "subject": "Physics",
+  "gradeLevel": "High School",
+  "tags": ["waves", "oscillation", "trigonometry"],
+  "description": "Explore amplitude, frequency, wavelength, and wave speed with interactive graphs.",
+  "shortLabel": "Watch the Short",
+  "cards": [
+    {
+      "id": "w1-what-is-a-wave",
+      "type": "intuition",
+      "title": "What is a wave?",
+      "hook": "A wave is a disturbance that travels through space or matter, carrying energy from one place to another — without carrying the matter itself with it.",
+      "takeaway": "Waves transport energy, not stuff."
+    },
+    {
+      "id": "w2-transverse-vs-longitudinal",
+      "type": "intuition",
+      "title": "Transverse vs. longitudinal",
+      "hook": "In a transverse wave the medium moves up-and-down while the wave travels sideways (like a rope shake or light). In a longitudinal wave the medium pushes back-and-forth in the same direction the wave travels (like sound).",
+      "takeaway": "Transverse = perpendicular motion; longitudinal = parallel motion."
+    },
+    {
+      "id": "w3-sine-equation",
+      "type": "formula",
+      "title": "The sine wave",
+      "equation": "y(x,t)=A\\sin(kx-\\omega t+\\phi)",
+      "variables": [
+        { "symbol": "A", "meaning": "Amplitude (peak displacement)" },
+        { "symbol": "k", "meaning": "Wavenumber = 2π/λ" },
+        { "symbol": "x", "meaning": "Position" },
+        { "symbol": "\\omega", "meaning": "Angular frequency = 2πf" },
+        { "symbol": "t", "meaning": "Time" },
+        { "symbol": "\\phi", "meaning": "Phase constant" }
+      ]
+    },
+    {
+      "id": "w4-wave-playground",
+      "type": "interactive",
+      "title": "Wave playground",
+      "variant": "sine-wave",
+      "description": "Drag amplitude and frequency to see the wave change in real time.",
+      "sliders": [
+        { "id": "amp", "label": "Amplitude", "unit": "A", "min": 0.2, "max": 2.0, "step": 0.1, "value": 1.0 },
+        { "id": "freq", "label": "Frequency", "unit": "f (Hz)", "min": 0.5, "max": 4.0, "step": 0.1, "value": 1.0 }
+      ]
+    },
+    {
+      "id": "w5-period-and-frequency",
+      "type": "intuition",
+      "title": "Period and frequency",
+      "hook": "The period T is the time for one full cycle. Frequency f is how many cycles happen per second. They are inverses of each other.",
+      "takeaway": "Short period = high frequency; long period = low frequency."
+    },
+    {
+      "id": "w6-period-equation",
+      "type": "formula",
+      "title": "Period & frequency",
+      "equation": "T=\\frac{1}{f} \\qquad f=\\frac{1}{T} \\qquad \\omega=2\\pi f",
+      "variables": [
+        { "symbol": "T", "meaning": "Period (seconds per cycle)" },
+        { "symbol": "f", "meaning": "Frequency (cycles per second, Hz)" },
+        { "symbol": "\\omega", "meaning": "Angular frequency (rad/s)" }
+      ]
+    },
+    {
+      "id": "w7-wave-speed",
+      "type": "formula",
+      "title": "Wave speed",
+      "equation": "v=\\lambda f=\\frac{\\omega}{k}",
+      "variables": [
+        { "symbol": "v", "meaning": "Wave speed" },
+        { "symbol": "\\lambda", "meaning": "Wavelength (distance per cycle)" },
+        { "symbol": "f", "meaning": "Frequency" }
+      ]
+    },
+    {
+      "id": "w8-quiz-amplitude",
+      "type": "quiz",
+      "title": "Check yourself: amplitude",
+      "question": "In y = A·sin(...), what does A control?",
+      "options": [
+        { "id": "b", "text": "How fast it oscillates" },
+        { "id": "c", "text": "The wavelength" },
+        { "id": "a", "text": "How tall the wave is" },
+        { "id": "d", "text": "The direction it travels" }
+      ],
+      "correctId": "a",
+      "explanation": "A is the amplitude: the maximum displacement from the center line, i.e. how tall the wave is."
+    },
+    {
+      "id": "w9-quiz-frequency",
+      "type": "quiz",
+      "title": "Check yourself: frequency",
+      "question": "If a wave completes 5 cycles in 2 seconds, what is its frequency?",
+      "options": [
+        { "id": "a", "text": "0.4 Hz" },
+        { "id": "b", "text": "2.5 Hz" },
+        { "id": "c", "text": "5 Hz" },
+        { "id": "d", "text": "10 Hz" }
+      ],
+      "correctId": "b",
+      "explanation": "f = cycles / time = 5 / 2 = 2.5 Hz."
+    },
+    {
+      "id": "w10-takeaway",
+      "type": "intuition",
+      "title": "Key takeaway",
+      "hook": "All waves — light, sound, water — share the same underlying math: amplitude, frequency, wavelength, and speed.",
+      "takeaway": "One equation, many phenomena."
+    }
+  ]
+}

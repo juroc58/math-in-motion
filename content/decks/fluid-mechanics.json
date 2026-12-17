@@ -1,0 +1,126 @@
+{
+  "id": "fluid-mechanics",
+  "slug": "fluid-mechanics",
+  "title": "Fluid Mechanics & Lift",
+  "subject": "Engineering",
+  "gradeLevel": "Undergraduate",
+  "tags": ["fluids", "bernoulli", "aerodynamics"],
+  "description": "Understand fluid continuity, Bernoulli's principle, and how airfoils generate lift.",
+  "shortLabel": "Watch the Short",
+  "cards": [
+    {
+      "id": "f1-what-is-fluid-mechanics",
+      "type": "intuition",
+      "title": "What is fluid mechanics?",
+      "hook": "Fluid mechanics is the study of how liquids and gases move and the forces they exert — from blood flowing through veins to air rushing over a jet wing.",
+      "takeaway": "Fluids flow, and their flow follows predictable laws."
+    },
+    {
+      "id": "f2-continuity-concept",
+      "type": "intuition",
+      "title": "Continuity equation concept",
+      "hook": "For an incompressible fluid flowing through a pipe, the same amount of fluid must pass through every cross-section per second. When the pipe narrows, the fluid speeds up.",
+      "takeaway": "Narrower pipe = faster flow."
+    },
+    {
+      "id": "f3-continuity-equation",
+      "type": "formula",
+      "title": "Continuity equation",
+      "equation": "A_1 v_1 = A_2 v_2",
+      "variables": [
+        { "symbol": "A_1", "meaning": "Cross-sectional area at point 1" },
+        { "symbol": "v_1", "meaning": "Fluid velocity at point 1" },
+        { "symbol": "A_2", "meaning": "Cross-sectional area at point 2" },
+        { "symbol": "v_2", "meaning": "Fluid velocity at point 2" }
+      ]
+    },
+    {
+      "id": "f4-bernoulli-concept",
+      "type": "intuition",
+      "title": "Bernoulli's principle",
+      "hook": "As the speed of a moving fluid increases, its pressure decreases. This trade-off between speed and pressure is what lets airplanes fly.",
+      "takeaway": "Faster flow = lower pressure."
+    },
+    {
+      "id": "f5-bernoulli-equation",
+      "type": "formula",
+      "title": "Bernoulli's equation",
+      "equation": "P + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{const}",
+      "variables": [
+        { "symbol": "P", "meaning": "Static pressure" },
+        { "symbol": "\\rho", "meaning": "Fluid density" },
+        { "symbol": "v", "meaning": "Fluid velocity" },
+        { "symbol": "g", "meaning": "Acceleration due to gravity" },
+        { "symbol": "h", "meaning": "Height above reference" }
+      ]
+    },
+    {
+      "id": "f6-airfoil-flow",
+      "type": "interactive",
+      "title": "Airfoil flow visualization",
+      "variant": "airfoil-flow",
+      "description": "Adjust the angle of attack to see how streamlines deflect over the airfoil and how lift coefficient changes.",
+      "sliders": [
+        { "id": "aoa", "label": "Angle of attack", "unit": "°", "min": -5, "max": 15, "step": 1, "value": 8 },
+        { "id": "thickness", "label": "Thickness", "unit": "%", "min": 6, "max": 20, "step": 1, "value": 12 },
+        { "id": "camber", "label": "Camber", "unit": "%", "min": 0, "max": 8, "step": 1, "value": 2 }
+      ]
+    },
+    {
+      "id": "f7-quiz-continuity",
+      "type": "quiz",
+      "title": "Check yourself: continuity",
+      "question": "If a pipe narrows to half its original cross-sectional area, what happens to the fluid velocity?",
+      "options": [
+        { "id": "a", "text": "It halves" },
+        { "id": "c", "text": "It stays the same" },
+        { "id": "b", "text": "It doubles" },
+        { "id": "d", "text": "It quadruples" }
+      ],
+      "correctId": "b",
+      "explanation": "From A₁v₁ = A₂v₂, if A₂ = A₁/2, then v₂ = 2v₁. The velocity doubles."
+    },
+    {
+      "id": "f8-quiz-bernoulli",
+      "type": "quiz",
+      "title": "Check yourself: Bernoulli",
+      "question": "According to Bernoulli's principle, what happens to pressure when fluid speed increases?",
+      "options": [
+        { "id": "b", "text": "Pressure decreases" },
+        { "id": "a", "text": "Pressure increases" },
+        { "id": "c", "text": "Pressure stays the same" },
+        { "id": "d", "text": "Pressure becomes zero" }
+      ],
+      "correctId": "b",
+      "explanation": "Bernoulli's principle states that faster-moving fluid exerts lower pressure — a key principle behind lift."
+    },
+    {
+      "id": "f9-airfoil-lift",
+      "type": "intuition",
+      "title": "How airfoils generate lift",
+      "hook": "An airfoil deflects air downward, and the air pushes back up. Pressure ends up lower above the wing and higher below it. Angle of attack and camber both control how much.",
+      "takeaway": "Lift comes from turning the air: angle of attack and camber set how much."
+    },
+    {
+      "id": "f9b-quiz-aoa",
+      "type": "quiz",
+      "title": "Check yourself: angle of attack",
+      "question": "A symmetric airfoil (no camber) is tilted upward into the wind. What happens to lift?",
+      "options": [
+        { "id": "a", "text": "None, it needs curvature to make lift" },
+        { "id": "c", "text": "It produces drag only" },
+        { "id": "d", "text": "Lift is the same at every angle" },
+        { "id": "b", "text": "It produces lift" }
+      ],
+      "correctId": "b",
+      "explanation": "Tilting the foil deflects air downward and speeds air up over the top. Camber adds lift at 0 degrees, but angle of attack alone is enough."
+    },
+    {
+      "id": "f10-takeaway",
+      "type": "intuition",
+      "title": "Key takeaway",
+      "hook": "Fluid mechanics governs everything from blood flow to airplane wings. Two simple ideas — continuity and Bernoulli — explain most of it.",
+      "takeaway": "Continuity + Bernoulli = fluid mastery."
+    }
+  ]
+}
