@@ -89,6 +89,7 @@ export default function SwipeDeck({ slug, deck, ephemeral = false }: SwipeDeckPr
   // the first unanswered quiz card and gate there; otherwise allow the last
   // card. Recompute whenever quizVersion changes (i.e., when a quiz is answered).
   const { maxAllowedIndex, isCurrentCardBlocked } = useMemo(() => {
+    void quizVersion;
     if (!mounted) {
       const firstQuizIndex = cards.findIndex((c) => c.type === "quiz");
       return {
@@ -109,14 +110,23 @@ export default function SwipeDeck({ slug, deck, ephemeral = false }: SwipeDeckPr
     return { maxAllowedIndex: maxAllowed, isCurrentCardBlocked: isCurrentBlocked };
   }, [quizVersion, mounted, cards, total, slug, card, ephemeral, sessionAnswers]);
 
-  const progress = mounted ? deckProgress(slug, total).percent : 0;
-  const done = mounted ? deckProgress(slug, total).done : 0;
+  const { progress, done } = useMemo(() => {
+    void quizVersion;
+    if (!mounted) {
+      return { progress: 0, done: 0 };
+    }
+    const current = deckProgress(slug, total);
+    return { progress: current.percent, done: current.done };
+  }, [quizVersion, mounted, slug, total]);
 
   const handleReset = useCallback(() => {
     resetDeckProgress(slug);
     setIndex(0);
+    if (cards[0] && cards[0].type !== "quiz") {
+      setCompleted(slug, cards[0].id, true);
+    }
     setQuizVersion((v) => v + 1);
-  }, [slug, setIndex, setQuizVersion]);
+  }, [cards, slug, setIndex, setQuizVersion]);
 
   // Quiz answer handler: persists to localStorage (normal mode) or session state (ephemeral mode).
   // A quiz counts as complete as soon as it is answered.
@@ -169,11 +179,14 @@ export default function SwipeDeck({ slug, deck, ephemeral = false }: SwipeDeckPr
     [maxAllowedIndex, cards, setIndex, slug]
   );
 
-  // Remember the last viewed card, but only mark cards complete when the user
-  // actually moves past them (handled in navigation/answer handlers).
+  // Remember the last viewed card and mark non-quiz cards complete on arrival.
   useEffect(() => {
     setLastViewed(slug, card.id);
-  }, [slug, card.id]);
+    if (card.type === "quiz") return;
+    setCompleted(slug, card.id, true);
+    const timer = setTimeout(() => setQuizVersion((v) => v + 1), 0);
+    return () => clearTimeout(timer);
+  }, [slug, card.id, card.type]);
 
   const goJump = useCallback((i: number) => goTo(i), [goTo]);
 
