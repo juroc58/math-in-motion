@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SWRegistration from "@/components/sw-registration";
 
@@ -47,7 +48,11 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <link rel="stylesheet" href="/katex/katex.min.css" />
       </head>
-      <body className="min-h-[100dvh] min-h-full flex flex-col">{children}<SWRegistration /></body>
+      <body className="min-h-[100dvh] min-h-full flex flex-col">
+        {children}
+        <SWRegistration />
+        <Analytics />
+      </body>
     </html>
   );
 }
